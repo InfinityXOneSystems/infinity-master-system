@@ -101,3 +101,11 @@
 - [x] Verify backend API connection to Google Cloud Run
 - [ ] Create checkpoint for deployment
 - [ ] Publish to cloud through Management UI
+
+## Phase 11: Vertex AI Integration (URGENT)
+- [x] Install Google Vertex AI SDK (@google-cloud/aiplatform)
+- [x] Configure GCP credentials from GCP_SA_KEY environment variable
+- [x] Update LeadSniperService to use Gemini 2.0 Flash API
+- [x] Replace invokeLLM with Gemini API client
+- [ ] Test Vertex AI chat functionality
+- [ ] Create checkpoint and publish to cloud
