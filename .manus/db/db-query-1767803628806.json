@@ -1,0 +1,9 @@
+{
+  "query": "INSERT INTO scraperJobs (name, type, status, nextRun, recordsCollected, config) VALUES\n('Florida Properties Scraper', 'florida_properties', 'running', NOW(), 1234, '{\"sources\":[\"county_records\",\"mls\",\"foreclosure_sites\"],\"frequency\":\"hourly\"}'),\n('Platinum Funding Leads', 'platinum_funding', 'running', NOW(), 567, '{\"sources\":[\"business_databases\",\"credit_reports\",\"financial_filings\"],\"frequency\":\"daily\"}'),\n('Financial Intelligence', 'financial_intel', 'running', NOW(), 2890, '{\"sources\":[\"market_data\",\"news\",\"sec_filings\"],\"frequency\":\"realtime\"}'),\n('Business Intelligence', 'business_intel', 'idle', DATE_ADD(NOW(), INTERVAL 30 MINUTE), 445, '{\"sources\":[\"company_databases\",\"linkedin\",\"news\"],\"frequency\":\"daily\"}');",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3nHBoHgd8pGrnKL.root --database XCU9FF6ZFKDqwvJbAjYwv7 --execute INSERT INTO scraperJobs (name, type, status, nextRun, recordsCollected, config) VALUES\n('Florida Properties Scraper', 'florida_properties', 'running', NOW(), 1234, '{\"sources\":[\"county_records\",\"mls\",\"foreclosure_sites\"],\"frequency\":\"hourly\"}'),\n('Platinum Funding Leads', 'platinum_funding', 'running', NOW(), 567, '{\"sources\":[\"business_databases\",\"credit_reports\",\"financial_filings\"],\"frequency\":\"daily\"}'),\n('Financial Intelligence', 'financial_intel', 'running', NOW(), 2890, '{\"sources\":[\"market_data\",\"news\",\"sec_filings\"],\"frequency\":\"realtime\"}'),\n('Business Intelligence', 'business_intel', 'idle', DATE_ADD(NOW(), INTERVAL 30 MINUTE), 445, '{\"sources\":[\"company_databases\",\"linkedin\",\"news\"],\"frequency\":\"daily\"}');",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 87
+}

@@ -4,23 +4,52 @@ import NotFound from "@/pages/NotFound";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
-import LeadSniper from "./pages/LeadSniper";
-import Admin from "./pages/Admin";
-import PaperTrade from "./pages/PaperTrade";
+import Home from "@/pages/Home";
+import Onboarding from "@/pages/Onboarding";
+import AgentBuilder from "@/pages/AgentBuilder";
+import Predict from "@/pages/Predict";
+import X1Predict from "@/pages/X1Predict";
+import Investor from "@/pages/Investor";
+import Admin from "@/pages/Admin";
+import Intelligence from "@/pages/Intelligence";
+import Messaging from "@/pages/Messaging";
+import Technology from "@/pages/Technology";
+import Team from "@/pages/Team";
+import VisionCortex from "@/pages/VisionCortex";
+import Pricing from "@/pages/Pricing";
+import Chat from "@/pages/Chat";
+import MyAI from "@/pages/MyAI";
+import CreateAgent from "@/pages/CreateAgent";
+import LeadSniper from "@/pages/LeadSniper";
+import Layout from "@/components/Layout";
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/lead-sniper"} component={LeadSniper} />
-      <Route path={"/admin"} component={Admin} />
-      <Route path={"/paper-trade"} component={PaperTrade} />
+    <Layout>
+      <Switch>
+      <Route path="/" component={Home} />
+      <Route path="/onboarding" component={Onboarding} />
+      <Route path="/agent-builder" component={AgentBuilder} />
+      <Route path="/predict" component={Predict} />
+      <Route path="/x1-predict" component={X1Predict} />
+      <Route path="/investor" component={Investor} />
+      <Route path="/admin" component={Admin} />
+      <Route path="/intelligence" component={Intelligence} />
+      <Route path="/messaging" component={Messaging} />
+      <Route path="/technology" component={Technology} />
+      <Route path="/team" component={Team} />
+      <Route path="/vision-cortex" component={VisionCortex} />
+      <Route path="/pricing" component={Pricing} />
+      <Route path="/chat" component={Chat} />
+      <Route path="/my-ai" component={MyAI} />
+      <Route path="/create-agent" component={CreateAgent} />
+      <Route path="/lead-sniper" component={LeadSniper} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
-    </Switch>
+      </Switch>
+    </Layout>
   );
 }
 
@@ -33,7 +62,7 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider
-        defaultTheme="dark"
+        defaultTheme="light"
         // switchable
       >
         <TooltipProvider>

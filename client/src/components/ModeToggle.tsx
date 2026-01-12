@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
-const ModeToggle = ({ className }) => {
+const ModeToggle = ({ className }: { className?: string }) => {
   const [mode, setMode] = useState('full-auto');
 
   const options = [
@@ -18,7 +18,7 @@ const ModeToggle = ({ className }) => {
     'manual': 'Take Full Control',
   };
 
-  const getModeStyles = (optionId) => {
+  const getModeStyles = (optionId: string) => {
     if (mode === optionId) {
       switch (optionId) {
         case 'full-auto':
@@ -53,7 +53,7 @@ const ModeToggle = ({ className }) => {
       </p>
 
       {/* Main Toggle Container */}
-      <div className="bg-black/60 p-1.5 rounded-full flex gap-2 border border-white/10 shadow-2xl">
+      <div className="bg-black/60 backdrop-blur-xl p-1.5 rounded-full flex gap-2 border border-white/10 shadow-2xl">
         {options.map((option) => {
           const isActive = mode === option.id;
           const { textClass, borderClass } = getModeStyles(option.id);
@@ -93,7 +93,7 @@ const ModeToggle = ({ className }) => {
           className="text-center mt-2"
         >
           <div className={cn(
-             "inline-block px-6 py-2 rounded-lg border bg-black/60 transition-colors duration-500",
+             "inline-block px-6 py-2 rounded-lg border bg-black/60 backdrop-blur-md transition-colors duration-500",
              mode === 'full-auto' ? "border-[#39FF14]/50 shadow-[0_0_20px_rgba(57,255,20,0.2)]" :
              mode === 'hybrid' ? "border-[#FFFF00]/50 shadow-[0_0_20px_rgba(255,255,0,0.2)]" :
              "border-[#FF0000]/50 shadow-[0_0_20px_rgba(255,0,0,0.2)]"
@@ -104,7 +104,7 @@ const ModeToggle = ({ className }) => {
               mode === 'hybrid' ? "text-[#FFFF00] drop-shadow-[0_0_8px_rgba(255,255,0,0.6)]" :
               "text-[#FF0000] drop-shadow-[0_0_8px_rgba(255,0,0,0.6)]"
             )}>
-              {descriptions[mode]}
+              {descriptions[mode as keyof typeof descriptions]}
             </p>
           </div>
         </motion.div>

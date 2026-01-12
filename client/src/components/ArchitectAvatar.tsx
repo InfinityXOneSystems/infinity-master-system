@@ -3,7 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Brain, Cpu, Eye, Network } from 'lucide-react';
 
-const ArchitectAvatar = ({ type }) => {
+const ArchitectAvatar = ({ type }: { type: string }) => {
   // Common container styles for consistency
   const containerClass = "w-full h-full flex items-center justify-center relative overflow-hidden bg-black/50";
 

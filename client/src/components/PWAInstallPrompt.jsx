@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from 'react';
 import { Download, X, Smartphone } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -52,7 +51,7 @@ const PWAInstallPrompt = () => {
           exit={{ y: 100, opacity: 0 }}
           className="fixed bottom-4 left-4 right-4 z-50 md:left-auto md:right-4 md:w-96"
         >
-          <div className="bg-black/90 border border-[#39FF14] text-white p-4 rounded-lg shadow-[0_0_20px_rgba(57,255,20,0.3)] flex items-center justify-between gap-4">
+          <div className="bg-black/90 border border-[#39FF14] text-white p-4 rounded-lg shadow-[0_0_20px_rgba(57,255,20,0.3)] backdrop-blur-xl flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="bg-[#0066FF] p-2 rounded-lg">
                 <Smartphone className="w-6 h-6 text-white" />

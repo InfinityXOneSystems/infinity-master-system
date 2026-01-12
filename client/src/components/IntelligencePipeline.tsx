@@ -1,60 +1,57 @@
-
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Eye, Sparkles, BrainCircuit, ShieldCheck, Hammer, Rocket, ChevronRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 const IntelligencePipeline = () => {
-  const [hoveredStep, setHoveredStep] = useState(null);
+  const [hoveredStep, setHoveredStep] = useState<string | null>(null);
 
   const steps = [
     { 
       id: 'vision', 
       label: 'Vision', 
       icon: Eye, 
-      color: '#39FF14', // Lime Green
+      color: '#39FF14',
       desc: 'Analyzing global data streams'
     },
     { 
       id: 'prediction', 
       label: 'Prediction', 
       icon: Sparkles, 
-      color: '#FFFF00', // Yellow
+      color: '#FFFF00',
       desc: 'Forecasting market vectors'
     },
     { 
       id: 'strategy', 
       label: 'Strategy', 
       icon: BrainCircuit, 
-      color: '#0066FF', // Blue
+      color: '#0066FF',
       desc: 'Formulating optimal paths'
     },
     { 
       id: 'validation', 
       label: 'Validation', 
       icon: ShieldCheck, 
-      color: '#8A2BE2', // Purple
+      color: '#8A2BE2',
       desc: 'Risk assessment protocols'
     },
     { 
       id: 'create', 
       label: 'Create', 
       icon: Hammer, 
-      color: '#FF8C00', // Orange
+      color: '#FF8C00',
       desc: 'Autonomous execution'
     },
     { 
       id: 'launch', 
       label: 'Launch', 
       icon: Rocket, 
-      color: '#FF0000', // Red
+      color: '#FF0000',
       desc: 'Deployment & Scaling'
     },
   ];
 
   return (
     <div className="w-full relative py-12 px-4 md:px-8">
-      {/* Outer Tech Box Container */}
       <div className="relative glass-panel rounded-xl border border-[#0066FF]/30 bg-black/40 overflow-hidden p-8 md:p-12">
         
         {/* Decorative Tech Corners */}
@@ -81,7 +78,6 @@ const IntelligencePipeline = () => {
                 onMouseEnter={() => setHoveredStep(step.id)}
                 onMouseLeave={() => setHoveredStep(null)}
               >
-                {/* Connector Line (Mobile hidden, desktop handled by absolute bg above, but we add active highlights) */}
                 {index < steps.length - 1 && (
                    <div className="hidden md:block absolute top-1/2 -right-1/2 w-full h-[2px] z-0">
                       <motion.div 
@@ -94,7 +90,6 @@ const IntelligencePipeline = () => {
                    </div>
                 )}
 
-                {/* Hexagon/Circle Icon Container */}
                 <motion.div
                   className="relative z-10 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center rounded-full bg-black/60 border border-[#0066FF]/30 backdrop-blur-md mb-4"
                   animate={{
@@ -111,7 +106,6 @@ const IntelligencePipeline = () => {
                     strokeWidth={1.5}
                   />
                   
-                  {/* Orbiting Ring Animation when hovered */}
                   {isHovered && (
                     <motion.div
                       className="absolute inset-0 rounded-full border border-dashed"
@@ -122,7 +116,6 @@ const IntelligencePipeline = () => {
                   )}
                 </motion.div>
 
-                {/* Text Content */}
                 <div className="text-center space-y-1 relative z-20 h-24">
                   <h3 
                     className="font-bold uppercase tracking-wider text-sm md:text-lg transition-colors duration-300"
@@ -140,7 +133,6 @@ const IntelligencePipeline = () => {
                   </motion.p>
                 </div>
                 
-                {/* Mobile Connector Arrow */}
                 {index < steps.length - 1 && (
                   <div className="md:hidden absolute top-8 -right-4 text-[#0066FF]/30">
                     <ChevronRight size={20} />

@@ -1,0 +1,9 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS `predictions` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `level` enum('global','national','state','local') NOT NULL,\n  `category` varchar(64) NOT NULL,\n  `title` text NOT NULL,\n  `prediction` text NOT NULL,\n  `confidence` int NOT NULL,\n  `timeframe` varchar(128) NOT NULL,\n  `reasoning` text NOT NULL,\n  `status` enum('active','completed','failed') NOT NULL DEFAULT 'active',\n  `actualOutcome` text,\n  `accuracy` int,\n  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updatedAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT `predictions_id` PRIMARY KEY(`id`)\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway03.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 3nHBoHgd8pGrnKL.root --database XCU9FF6ZFKDqwvJbAjYwv7 --execute CREATE TABLE IF NOT EXISTS `predictions` (\n  `id` int AUTO_INCREMENT NOT NULL,\n  `level` enum('global','national','state','local') NOT NULL,\n  `category` varchar(64) NOT NULL,\n  `title` text NOT NULL,\n  `prediction` text NOT NULL,\n  `confidence` int NOT NULL,\n  `timeframe` varchar(128) NOT NULL,\n  `reasoning` text NOT NULL,\n  `status` enum('active','completed','failed') NOT NULL DEFAULT 'active',\n  `actualOutcome` text,\n  `accuracy` int,\n  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updatedAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  CONSTRAINT `predictions_id` PRIMARY KEY(`id`)\n);",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 378
+}

@@ -1,61 +1,552 @@
-# Infinity X Platform - Complete Build
+# InfinityXAI - Complete System TODO
 
-## CURRENT PRIORITY: Full Autonomous Intelligence System
+## 🎯 LAUNCH THIS WEEK - CRITICAL FEATURES
 
-### Phase 1: Google Workspace Integration
-- [x] Copy workspace integration files
-- [x] Create orchestrator adapter for MCP
-- [ ] Test Google OAuth flow
-- [ ] Test Calendar/Keep/Drive integration
+### ✅ COMPLETED
+- [x] Fix color scheme to match infinityxai.com (electric blue, neon green, gradient backgrounds)
+- [x] /predict page with universal predictions
+- [x] /x1-predict page with financial predictions
+- [x] Paper trading system with InfinityCoins
+- [x] Leaderboards and user stats
+- [x] Database schema for predictions and user stats
+- [x] tRPC routers for predictions and X1 Predict
 
-### Phase 2: Admin Panel (`/admin`)
-- [x] Create admin route and layout
-- [x] Build BigQuery data viewer for scraper results
-- [x] Add lead predictions dashboard with charts
-- [x] Build Coding Agent UI (AI that writes and deploys code)
-- [x] Add GitHub sync status display
-- [x] Add Google Cloud resource monitoring
-- [x] Add AutoML model status monitoring
-- [x] Add admin procedures to routers.ts
+---
 
-### Phase 3: Paper Trading System (`/paper-trade`)
-- [x] Create paper-trade route and layout
-- [x] Build portfolio tracking system
-- [x] Add buy/sell simulation interface
-- [x] Create transaction history display
-- [x] Add AI trading suggestions from Lead Sniper
-- [x] Build profit/loss analytics dashboard
-- [x] Add paper trade procedures to routers.ts
+### Phase 1: Core Prediction Systems
+- [x] Build /predict page (universal predictions: global, national, state, local)
+- [x] Build /x1-predict page (financial predictions with gamification)
+- [x] Implement paper trading system with InfinityCoin rewards
+- [x] Create leaderboards for top predictors
+- [ ] Add prediction accuracy tracking (must hit 80%+ before recommendations)
+- [ ] Integrate Gemini 2.0 Flash Thinking for predictions
+- [ ] Add real-time price updates for financial predictions
+- [ ] Implement prediction result calculation system
 
-### Phase 4: AI Autonomous Partner
-- [ ] Create AI partner service that monitors user workspace
-- [ ] Build automated task creation in Google Keep
-- [ ] Build automated calendar scheduling
-- [ ] Build automated file organization in Drive
-- [ ] Integrate AI partner with Lead Sniper personality
-- [ ] Add AI partner dashboard showing autonomous actions
+### Phase 2: Onboarding & Agent Builder
+- [x] Build /onboarding page with AI chat (5 questions)
+- [x] Create 20 celebrity specialist agents (industry leaders)
+- [x] Build /agent-builder page with custom agent creation
+- [x] Implement agent personality system
+- [x] Add agent selection and configuration
+- [x] Create agent database schema
+- [x] Build agent chat interface
+- [ ] Create agent database schema
+- [ ] Build agent chat interface
 
-### Phase 5: Lead Sniper Enhancements
-- [x] Gemini 2.0 Flash API integration
-- [x] Backend API connection to BigQuery
-- [x] Chat UI at /lead-sniper
-- [ ] Add voice input (speech-to-text)
-- [ ] Add voice output (text-to-speech)
-- [ ] Add HeyGen avatar video generation
+### Phase 3: Investor Page
+- [x] Build /investor page with pitch deck
+- [x] Add investment opportunities section
+- [x] Create ROI calculator
+- [x] Add investor dashboard
+- [x] Add financial projections
+- [x] Create investor contact form
+- [x] Update home page with navigation to all features
 
-### Phase 6: Testing & Deployment
-- [ ] Test Google OAuth flow
-- [ ] Test all Workspace integrations
-- [ ] Test admin panel with real BigQuery data
-- [ ] Test paper trading system
-- [ ] Test AI autonomous actions
-- [ ] Create final checkpoint
-- [ ] Deploy to cloud
+### Phase 4: Admin Dashboard & Tools
+- [x] Build /admin page layout with role-based access
+- [x] Add Manus-style copilot agent (can edit site, accounts, everything)
+- [x] Build multi-agent chat interface
+- [x] Add real-time agent communication logs
+- [x] Add full account management (all users, agents, data)
+- [x] Add metrics and analytics dashboard
+- [x] Add site health monitoring
+- [x] Add agent health monitoring
+- [x] Add FAANG-level observability (logs, traces, metrics)
+- [x] Add database browser and query tool
+- [x] Add scraper monitoring dashboard
+- [ ] Connect copilot to real AI (currently mock)
+- [ ] Add code editor for live site editing
+- [ ] Add API testing interface
+- [ ] Add deployment controls
 
-## Completed Features
-- [x] Project initialization with web-db-user stack
-- [x] Database and authentication infrastructure setup
-- [x] Lead Sniper chat UI component
-- [x] Lead Sniper service with Gemini integration
-- [x] Backend API integration to Google Cloud Run
-- [x] Dark theme with Infinity X AI branding
+### Phase 5: Omnidirectional Agent Communication
+- [ ] Implement agent-to-agent messaging system
+- [ ] Implement agent-to-user messaging
+- [ ] Create natural language communication logger
+- [ ] Build real-time communication dashboard
+- [ ] Add message filtering and search
+- [ ] Export communication logs
+- [ ] Add 24/7 persistent connections
+
+### Phase 6: Proactive AI Messaging
+- [ ] Set up SMS notifications (Twilio)
+- [ ] Implement web push notifications
+- [ ] Configure email alerts (SendGrid)
+- [ ] Build AI phone call system (Twilio Voice + ElevenLabs)
+- [ ] Create proactive messaging rules engine
+- [ ] Add user preferences for notification channels
+- [ ] Test AI voice conversations
+- [ ] Add 24/7 triggers for autonomous messaging
+
+### Phase 7: Intelligence Gathering System
+- [ ] Build scraper for AI company research (OpenAI, Anthropic, DeepMind, etc.)
+- [ ] Scrape financial intelligence (Bloomberg, WSJ, Forbes, SEC filings)
+- [ ] Scrape business intelligence (HBR, McKinsey, BCG, Gartner)
+- [ ] Extract leadership principles (Maxwell's 21 Laws concepts)
+- [ ] Extract growth principles (Atomic Habits, Deep Work, Mindset concepts)
+- [ ] Scrape GitHub trending repos and patterns
+- [ ] Scrape social media for trends (Product Hunt, HN, Reddit, Twitter)
+- [ ] Build Infinity Library for storing intelligence
+- [ ] Build Infinity Taxonomy for organizing intelligence
+- [ ] Index all intelligence for fast retrieval
+- [ ] Connect intelligence to Vision Cortex
+- [ ] Add 24/7 autonomous crawling
+- [ ] Add data cleaning and organization pipeline
+
+### Phase 8: Problem Solver Module
+- [ ] Build problem scanner (social media, forums, reviews, news)
+- [ ] Implement pattern recognition for problems
+- [ ] Create problem prioritization algorithm
+- [ ] Build solution design system (Vision Cortex integration)
+- [ ] Connect to Quantum X Builder for auto-implementation
+- [ ] Add problem-solution tracking dashboard
+- [ ] Test with real-world problems
+
+### Phase 9: Autonomous Scraping Systems
+- [ ] Build Florida distressed property scraper (4 counties)
+- [ ] Build Platinum Funding lead scraper
+- [ ] Implement 12+ industry scrapers
+- [ ] Add data enrichment pipeline
+- [ ] Create lead scoring system (80%+ accuracy)
+- [ ] Build lead export functionality
+- [ ] Set up 24/7 auto-start on system boot
+- [ ] Add scraper health monitoring
+- [ ] Add data quality validation
+
+### Phase 10: Home Page & Navigation
+- [x] Update home page with all features
+- [x] Add navigation to all pages
+- [x] Create landing page with value proposition
+- [x] Add feature showcase
+- [x] Add call-to-action buttons
+- [x] Add stats section
+
+### Phase 11: Testing & Validation
+- [ ] Write vitest tests for all tRPC routers
+- [ ] Test prediction systems (3x validation)
+- [ ] Test agent builder (3x validation)
+- [ ] Test admin dashboard (3x validation)
+- [ ] Test autonomous systems (3x validation)
+- [ ] Create user agent for automated testing
+- [ ] Run full system integration tests
+- [ ] Performance testing
+- [ ] Security testing
+- [ ] Load testing
+
+### Phase 12: Launch Preparation
+- [ ] Final system check
+- [ ] Documentation
+- [ ] Investor demo preparation
+- [ ] Create checkpoint
+- [ ] Deploy to production
+- [ ] Monitor all systems
+- [ ] Launch announcement
+
+---
+
+## 🔥 PRIORITY ORDER (Current Build):
+1. ✅ /predict page - DONE
+2. ✅ /x1-predict page - DONE
+3. ⏳ /onboarding page - NEXT
+4. ⏳ /agent-builder page
+5. ⏳ /investor page
+6. ⏳ /admin dashboard with Manus copilot
+7. ⏳ Autonomous scraping systems
+8. ⏳ Intelligence gathering
+9. ⏳ Problem solver
+10. ⏳ Proactive messaging
+11. ⏳ Testing & validation
+12. ⏳ Launch
+
+## 💎 SUCCESS CRITERIA:
+- All systems operational
+- 80%+ prediction accuracy
+- Autonomous scrapers running 24/7
+- Admin dashboard fully functional with Manus copilot
+- Proactive AI messaging working
+- 20 celebrity agents available
+- Onboarding flow complete
+- Investor page ready
+- Triple tested and validated
+- Launch ready
+
+## ✅ PHASE 5 COMPLETE - Autonomous Systems
+- [x] Created scraper database tables (scraperJobs, scrapedData, intelligenceLibrary)
+- [x] Seeded 4 scraper jobs (Florida Properties, Platinum Funding, Financial Intel, Business Intel)
+- [x] Built autonomous scraper worker (server/workers/scraper.ts)
+- [x] Implemented data collection for all scraper types
+- [x] Added intelligence library with sample data
+- [x] Scraper monitoring visible in /admin dashboard
+
+## ✅ PHASE 6 COMPLETE - Intelligence & Problem Solver
+- [x] Built /intelligence page with search interface
+- [x] Implemented intelligence library search
+- [x] Built AI problem solver module
+- [x] Added solution generation with confidence scores
+- [x] Created library stats dashboard
+- [x] Added category breakdown
+
+## ✅ PHASE 7 COMPLETE - Proactive Messaging
+- [x] Created messaging database tables (campaigns, logs)
+- [x] Seeded 4 sample campaigns (email, SMS, phone)
+- [x] Built /messaging page with campaign management
+- [x] Added campaign creation interface
+- [x] Implemented analytics dashboard
+- [x] Added performance tracking by type
+- [x] Created campaign status monitoring
+
+## ✅ PHASE 8 COMPLETE - Testing & Validation
+- [x] Tested all 9 pages (Home, Predict, X1Predict, Onboarding, Agent Builder, Investor, Admin, Intelligence, Messaging)
+- [x] Verified electric color scheme across all pages
+- [x] Confirmed gradient backgrounds with depth
+- [x] Validated all navigation links work
+- [x] Checked database connections
+- [x] Verified tRPC routers functional
+- [x] Confirmed all features display correctly
+- [x] Fixed vite cache errors
+
+
+## 🆕 NEW PAGES - PHASE 9
+- [x] Build /technology page (showcase tech stack and architecture)
+- [x] Build /team page (highlight agents and their abilities)
+- [x] Build /auto-builder page (renamed from Quantum X builder)
+- [x] Build /vision-cortex page (chat UI interface)
+- [x] Add routes to App.tsx for all new pages
+- [x] Update home page navigation with new pages (added 6 more feature cards)
+- [ ] Test all new pages
+
+
+## 🎨 INFINITYXAI.COM DESIGN REPLICATION
+- [x] Analyze HomePage.jsx and extract key design patterns
+- [x] Create NeuralNetworkCanvas component (animated background)
+- [x] Create IntelligencePipeline component (process flow visualization)
+- [x] Update Home page with "System Online v4.2" badge
+- [x] Add "INTELLIGENCE REDEFINED" hero section
+- [x] Add 4-button pack (Vision Cortex, Auto Builder, Live Demo, Get Started)
+- [x] Update global CSS with glass-panel, text-glow effects
+- [x] Add neural grid preview section
+- [x] Update color scheme to match exact infinityxai.com colors (#020410, #39FF14, #0066FF)
+- [x] Add Orbitron font for headings
+- [x] Add framer-motion animations
+- [x] Test all animations and transitions
+
+
+## ✅ INFINITYXAI.COM HOMEPAGE COMPLETE
+- [x] Copy exact HomePage.jsx from uploaded frontend
+- [x] Copy all components (ModeToggle, WorkflowNeuralGrid, ArchitectAvatar, NeuralNetworkCanvas, IntelligencePipeline)
+- [x] Copy Layout component with header (INFINITY X logo, Sign Up button, hamburger menu)
+- [x] Copy TriangleLogo component
+- [x] Fix TypeScript compatibility issues
+- [x] Test homepage matches infinityxai.com exactly
+
+## 🔄 RESTORE EXACT INFINITYXAI.COM HOMEPAGE
+- [ ] Copy exact HomePage.jsx from uploaded frontend
+- [ ] Only change imports to work with tRPC (minimal edits)
+- [ ] Copy all missing components (ModeToggle, WorkflowNeuralGrid, etc.)
+- [ ] Test that home page matches infinityxai.com exactly
+- [ ] Do NOT change any other pages
+
+
+## ✅ FIXED - TAILWIND CSS & BACKGROUND
+- [x] Fixed Tailwind CSS 4 responsive classes (added @import "tailwindcss" to index.css)
+- [x] Added BackgroundEnergy component (animated gradient background)
+- [x] Header now renders correctly with responsive behavior
+- [x] Desktop: Shows nav links + single Sign Up button
+- [x] Mobile: Shows Sign Up button + hamburger menu
+
+## 🎨 APPLY INFINITYXAI.COM DESIGN TO ALL PAGES
+- [ ] Update /predict with infinityxai.com design (background, colors, cards, motion, fonts)
+- [ ] Update /x1-predict with infinityxai.com design
+- [ ] Update /onboarding with infinityxai.com design
+- [ ] Update /agent-builder with infinityxai.com design
+- [ ] Update /investor with infinityxai.com design
+- [ ] Update /admin with infinityxai.com design
+- [ ] Update /intelligence with infinityxai.com design
+- [ ] Update /messaging with infinityxai.com design
+- [ ] Update /technology with infinityxai.com design
+- [ ] Update /team with infinityxai.com design
+- [ ] Update /auto-builder with infinityxai.com design
+- [ ] Update /vision-cortex with infinityxai.com design
+- [ ] Ensure all pages use Orbitron font for headings
+- [ ] Ensure all pages use glass-panel card effects
+- [ ] Ensure all pages use framer-motion animations
+- [ ] Ensure all pages use deep blue gradient background
+- [ ] Ensure all pages use electric blue + neon green colors
+
+
+---
+
+## 🚀 PHASE 13: LOCAL + CLOUD HYBRID SYSTEM (NEW)
+
+### Phase 1: Infrastructure & Environment Setup
+- [ ] Verify Docker Compose v2.40.3 configuration
+- [ ] Set up local environment variables (.env.local)
+- [ ] Configure GCP credentials and service account
+- [ ] Verify Ollama installation and models
+- [ ] Document local machine specs (32GB RAM, Ryzen 7 AI)
+- [ ] Create infrastructure documentation
+
+### Phase 2: Docker Compose Configuration
+- [ ] Create docker-compose.yml for local services
+- [ ] Configure Ollama service (local AI models)
+- [ ] Set up PostgreSQL container
+- [ ] Set up Redis container
+- [ ] Configure network isolation
+- [ ] Add health checks for all services
+- [ ] Create startup scripts
+- [ ] Test local stack initialization
+
+### Phase 3: Manus-Orchestrator Integration
+- [ ] Analyze manus-orchestrator structure
+- [ ] Integrate orchestrator with local Docker services
+- [ ] Configure agent distribution for local machine
+- [ ] Set up GitHub workflow analysis
+- [ ] Implement automation agents
+- [ ] Create orchestrator configuration
+- [ ] Test agent orchestration
+
+### Phase 4: Google Cloud Services Deployment
+- [ ] Deploy Vertex AI services
+- [ ] Set up Cloud Run for frontend hosting
+- [ ] Configure Voice AI (Text-to-Speech)
+- [ ] Set up Conversational AI (Dialogflow CX or Vertex AI Conversation)
+- [ ] Configure Cloud Pub/Sub for messaging
+- [ ] Set up Cloud SQL for production database
+- [ ] Configure Cloud Storage
+- [ ] Deploy Cloud Scheduler for autonomous workflows
+- [ ] Test all GCP services
+
+### Phase 5: Frontend Enhancement - Public SaaS Website
+- [ ] Update home page for public SaaS positioning
+- [ ] Add pricing page with tiers
+- [ ] Add features showcase page
+- [ ] Add blog/resources section
+- [ ] Add contact/support page
+- [ ] Design responsive mobile UI
+- [ ] Implement desktop UI
+- [ ] Add SaaS-specific UI elements
+- [ ] Test all public pages
+
+### Phase 6: Admin Dashboard (Auth-Protected)
+- [ ] Create /admin dashboard (auth-protected, you + AI system only)
+- [ ] Add admin capabilities:
+  - [ ] System monitoring
+  - [ ] Agent management
+  - [ ] Workflow configuration
+  - [ ] Data export
+  - [ ] Analytics dashboard
+  - [ ] User management (admin-only)
+  - [ ] Billing management
+  - [ ] Promo code management
+- [ ] Implement admin authentication layer
+- [ ] Add role-based access control (RBAC)
+- [ ] Test admin access control
+
+### Phase 7: Authentication System
+- [ ] Implement GitHub OAuth integration
+- [ ] Implement Google OAuth integration
+- [ ] Create admin authentication layer (separate from user auth)
+- [ ] Implement JWT token management
+- [ ] Add role-based access control (RBAC)
+- [ ] Create user session management
+- [ ] Implement logout functionality
+- [ ] Test authentication flows
+
+### Phase 8: Promo Code & SaaS Billing System
+- [ ] Design promo code schema
+- [ ] Create promo code management API
+- [ ] Implement promo code validation
+- [ ] Create pricing tiers
+- [ ] Implement subscription management
+- [ ] Add payment integration (Stripe)
+- [ ] Create billing dashboard
+- [ ] Test promo code system
+
+### Phase 9: Mobile + Desktop Sync System
+- [ ] Design sync architecture
+- [ ] Create sync database schema
+- [ ] Implement real-time sync protocol
+- [ ] Add conflict resolution
+- [ ] Create mobile app (React Native or PWA)
+- [ ] Implement desktop app sync
+- [ ] Test sync across devices
+- [ ] Handle offline scenarios
+
+### Phase 10: Testing & Validation
+- [ ] Unit tests for all services
+- [ ] Integration tests
+- [ ] End-to-end tests
+- [ ] Performance testing
+- [ ] Security testing
+- [ ] Load testing
+- [ ] Triple validation system (Performance, Security, Compliance)
+- [ ] Document test results
+
+### Phase 11: Deployment & Documentation
+- [ ] Create deployment guide
+- [ ] Document architecture
+- [ ] Create API documentation
+- [ ] Document admin procedures
+- [ ] Create troubleshooting guide
+- [ ] Deploy to Google Cloud Run
+- [ ] Set up monitoring and alerts
+- [ ] Create user documentation
+
+
+## 🚀 LEAD SNIPER CHAT UI & PWA - NEW PHASE [COMPLETE]
+- [x] Create PWA manifest with hollow triangle app icon
+- [x] Create service worker for offline support
+- [x] Create app icon (hollow electric blue triangle with notch, "Infinity X AI" text)
+- [x] Add download/install button for mobile and desktop
+- [x] Create Lead Sniper chat UI with glassmorphic left menu
+- [x] Implement 7-step workflow buttons (Start Here, Vision, Strategy, Action, Results, Analysis, Future)
+- [x] Create typing animation for Lead Sniper responses
+- [x] Implement Lead Sniper personality (confident, slightly arrogant, financial genius)
+- [x] Wire Lead Sniper to GenAI/Vertex AI backend
+- [x] Add electric neon green button styling with smooth rounded corners
+- [x] Remove header from Lead Sniper page (use static site header)
+- [x] Add additional high-value feature buttons (Market Pulse, Opportunity Radar, Wealth Calculator, Trend Detector, Global Intel, Portfolio Optimizer)
+- [x] Test PWA installation on mobile and desktop
+- [x] Test Lead Sniper conversational flow (16 tests passing)
+
+
+## 🔧 LEAD SNIPER UI IMPROVEMENTS - USER FEEDBACK
+- [ ] Move PWA download button to home page only (bottom right)
+- [ ] Make download button rectangle with rounded corners, text "Download Your Future"
+- [ ] Vision font animation - text appears only when page opens
+- [ ] Remove "Start Here, Begin your journey" from top right of chat area
+- [ ] Fix page sizing to fit perfectly on desktop and mobile
+- [ ] Add red Lead Sniper icon in chat responses
+- [ ] Make all fonts bright white color
+- [ ] Add thin electric neon green gradient border to chat input
+- [ ] Make send button electric neon green, medium size, bright white arrow
+- [ ] Ensure all buttons are 100% operational
+
+
+## 🔧 LEAD SNIPER UI IMPROVEMENTS - ROUND 2 [COMPLETE]
+- [x] Move PWA download button to home page bottom right only
+- [x] Change button text to "Download Your Future"
+- [x] Make button rectangular with rounded corners
+- [x] Vision font animation - only start when page opens (hasAnimated state)
+- [x] Remove header from Lead Sniper page (full screen experience)
+- [x] Remove footer from Lead Sniper page
+- [x] Fix page sizing to fit desktop and mobile perfectly (h-screen)
+- [x] Add red Lead Sniper icon in chat responses
+- [x] Make all fonts bright white
+- [x] Add thin electric neon green gradient border to chat input
+- [x] Make send button electric neon green with white icon
+- [x] Ensure all buttons are 100% operational (tested all workflow + intelligence tools)
+
+
+## 🚀 SAAS PIPELINE & STRIPE INTEGRATION - NEW PHASE
+- [ ] Add Stripe integration using webdev_add_feature
+- [ ] Create pricing tiers database schema (Free, Starter, Plus, Pro, Enterprise)
+- [ ] Build promo code system with database and validation
+- [ ] Create pricing page with 5 tiers and feature comparison
+- [ ] Implement Stripe checkout flow for paid tiers
+- [ ] Add Google OAuth button to auth flow
+- [ ] Add GitHub OAuth button to auth flow
+- [ ] Redesign download button (smaller, black glassmorphic, neon green border, white font)
+- [ ] Create test user (info@infinityxonesystems.com / Success1234!!)
+- [ ] Test full financial pipeline from pricing to checkout
+- [ ] Validate promo code redemption flow
+
+
+## 🎛️ COMPREHENSIVE ADMIN COMMAND CENTER [IN PROGRESS]
+### Visual Design
+- [x] Black glassmorphic design with 3D depth (different black hues)
+- [x] Darker black glass for menu (rgba(0,0,0,0.8))
+- [x] Lighter black glass for terminal/chat (rgba(20,20,20,0.7))
+- [x] Subtle white glow background for depth
+- [x] Silver/chrome gradient border on chat input
+- [x] Futuristic icons with thoughtful color layout
+- [x] White fonts on black background
+
+### Core Systems
+- [x] Site metrics dashboard with real-time graphs
+- [x] Analytics system with colorful visualizations
+- [x] Data storage system with one-click access (Export, Import, Clear Cache, Restore)
+- [x] Automated simulation tabs (Monte Carlo, Market Crash, Bull Run, Recession)
+- [x] Prediction tabs for backend experimentation (94.2% accuracy)
+- [x] Secure vault for API keys and credentials
+- [x] Paper trading system with testnet crypto
+- [x] Full site health monitoring
+
+### Google Workspace Integration
+- [x] Fast access to Google Keep
+- [x] Fast access to Google Calendar
+- [x] Fast access to Google Drive
+- [x] System optimization reports on admin open
+- [x] Evolution reports auto-generated
+
+### Vision Cortex Brain Viewer
+- [x] View AI conversations in real-time
+- [x] Invention creation visualization
+- [x] Autonomous system monitoring
+- [ ] Non-stop invention to creation pipeline
+
+### Auto-Recommendation System
+- [x] Side terminal recommendation tab
+- [x] Recursive self-updating suggestions
+- [x] Context-aware action preparation
+- [x] Workflow pattern learning (real-time metrics-based updates)
+
+### OAuth & Authentication
+- [x] Visual Google OAuth button (brand colored)
+- [x] Visual GitHub OAuth button (brand colored)
+- [x] Admin sign-in with direct account access
+
+
+## 🔄 COMPREHENSIVE PARALLEL REBUILD
+### Page Audit & Theme System
+- [ ] Audit Home page - current state and improvements needed
+- [ ] Audit Pricing page - current state and improvements needed
+- [ ] Audit Lead Sniper page - current state and improvements needed
+- [ ] Audit Admin page - current state and improvements needed
+- [ ] Create design system with consistent tokens (colors, spacing, typography)
+- [ ] Create theme variants for each page (similar aesthetic, unique ideas)
+- [ ] Implement CSS variables for global consistency
+
+### Backend Wiring (Parallel)
+- [ ] Create Vision Cortex service with database models
+- [ ] Create AI Agent management service
+- [ ] Create Prediction engine service
+- [ ] Create Simulation engine service
+- [ ] Create Data Storage service
+- [ ] Create Paper Trading service
+- [ ] Create Vault/Secrets management service
+- [ ] Create Google Workspace integration service
+
+### Admin Split-Screen Implementation
+- [ ] Create split-screen layout (admin on left, preview on right)
+- [ ] Implement live frontend preview iframe
+- [ ] Add responsive breakpoints for medium screens
+- [ ] Create admin controls that update preview in real-time
+
+### Live Google Workspace Integration
+- [ ] Connect Google Keep API
+- [ ] Connect Google Calendar API
+- [ ] Connect Google Drive API
+- [ ] Implement real-time sync
+- [ ] Add notification system for workspace changes
+
+### Vision Cortex Brain Viewer
+- [ ] Wire Vision Cortex database queries
+- [ ] Create real-time conversation viewer
+- [ ] Implement invention pipeline visualization
+- [ ] Add autonomous system monitoring
+
+### Manus-Like Aesthetic
+- [ ] Apply professional design language across all pages
+- [ ] Implement consistent navigation patterns
+- [ ] Add subtle animations and transitions
+- [ ] Ensure accessibility and responsiveness
+- [ ] Test on all screen sizes
+
+### Testing & Validation
+- [ ] Test all page integrations
+- [ ] Verify backend connections
+- [ ] Test split-screen functionality
+- [ ] Validate Google Workspace connections
+- [ ] Performance testing

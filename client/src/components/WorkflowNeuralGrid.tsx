@@ -3,18 +3,18 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
 const WorkflowNeuralGrid = () => {
-  const [hoveredNode, setHoveredNode] = useState(null);
-  const [clickedNode, setClickedNode] = useState(null);
-  const [autoPulseNode, setAutoPulseNode] = useState(null);
+  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+  const [clickedNode, setClickedNode] = useState<string | null>(null);
+  const [autoPulseNode, setAutoPulseNode] = useState<string | null>(null);
 
   // Recursive Fractal Generation
   // Creates a hexagonal branching structure
   const generateFractalNodes = (depth = 3, center = { x: 200, y: 200 }) => {
-    const nodes = [];
-    const connections = [];
+    const nodes: any[] = [];
+    const connections: any[] = [];
 
     // Helper for recursion
-    const createBranch = (level, x, y, angle, parentId) => {
+    const createBranch = (level: number, x: number, y: number, angle: number, parentId: string | null) => {
       const id = `node-l${level}-${Math.round(x)}-${Math.round(y)}`;
       
       // Prevent duplicate nodes at same position (though math should prevent this)
@@ -61,10 +61,10 @@ const WorkflowNeuralGrid = () => {
     return { nodes, connections };
   };
 
-  const { nodes, connections } = useMemo(() => generateFractalNodes(3), []);
+  const { nodes, connections }: { nodes: any[]; connections: any[] } = useMemo(() => generateFractalNodes(3), []);
 
   // Determine path to root for highlighting
-  const getPathToRoot = (targetNodeId) => {
+  const getPathToRoot = (targetNodeId: string | null) => {
     const path = new Set();
     if (!targetNodeId) return path;
 

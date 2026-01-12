@@ -1,0 +1,38 @@
+{
+  "dashboards": [
+    {
+      "name": "Lead Sniper Operations",
+      "metrics": [
+        "lead_sniper_uptime_seconds",
+        "lead_sniper_runs_total",
+        "lead_sniper_leads_total",
+        "lead_sniper_errors_total"
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "name": "High-Value Lead Detected",
+      "condition": "lead_score >= 85",
+      "notification_channels": [
+        "email",
+        "slack"
+      ]
+    },
+    {
+      "name": "Pipeline Failure",
+      "condition": "pipeline_status == 'error'",
+      "notification_channels": [
+        "email",
+        "slack"
+      ]
+    },
+    {
+      "name": "Service Unhealthy",
+      "condition": "health_check_failures >= 3",
+      "notification_channels": [
+        "email"
+      ]
+    }
+  ]
+}
