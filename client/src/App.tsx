@@ -21,6 +21,12 @@ import Chat from "@/pages/Chat";
 import MyAI from "@/pages/MyAI";
 import CreateAgent from "@/pages/CreateAgent";
 import LeadSniper from "@/pages/LeadSniper";
+import Voice from "@/pages/Voice";
+import Calendar from "@/pages/Calendar";
+import Workspace from "@/pages/Workspace";
+import CRM from "@/pages/CRM";
+import Settings from "@/pages/Settings";
+import PaperTrade from "@/pages/PaperTrade";
 import Layout from "@/components/Layout";
 
 function Router() {
@@ -45,6 +51,12 @@ function Router() {
       <Route path="/my-ai" component={MyAI} />
       <Route path="/create-agent" component={CreateAgent} />
       <Route path="/lead-sniper" component={LeadSniper} />
+      <Route path="/voice" component={Voice} />
+      <Route path="/calendar" component={Calendar} />
+      <Route path="/workspace" component={Workspace} />
+      <Route path="/crm" component={CRM} />
+      <Route path="/settings" component={Settings} />
+      <Route path="/paper-trade" component={PaperTrade} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

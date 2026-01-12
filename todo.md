@@ -550,3 +550,50 @@
 - [ ] Test split-screen functionality
 - [ ] Validate Google Workspace connections
 - [ ] Performance testing
+
+
+---
+
+## 🚨 URGENT - MISSING PAGES (USER REQUESTED) - BUILDING NOW
+
+### AI Voice Page
+- [x] Create `/voice` page with speech-to-text interface
+- [x] Add text-to-speech controls
+- [x] Add outbound/inbound calling UI
+- [x] Wire up voice transcription backend
+
+### Calendar Page
+- [x] Create `/calendar` page with Google Calendar integration
+- [x] Display user's calendar events
+- [x] Add event creation form
+- [x] Auto-scheduling by Lead Sniper agent
+
+### CRM Page  
+- [x] Create `/crm` page for leads management
+- [x] Display leads from database
+- [x] Lead status tracking (new, contacted, qualified, closed)
+- [x] Integration with Lead Sniper scraper
+
+### Workspace Page
+- [x] Create `/workspace` page for Google integrations
+- [x] Google Keep notes display and creation
+- [x] Gmail inbox and compose
+- [x] Google Drive file browser
+
+### Paper Trading Page (Complete)
+- [x] Complete `/paper-trade` page
+- [x] Portfolio dashboard with holdings
+- [x] Buy/sell interface
+- [x] Transaction history
+- [x] Auto-trading toggle
+
+### Settings Page
+- [x] Create `/settings` page
+- [x] User vault UI for credentials
+- [x] Agent mode toggle (auto/hybrid/manual)
+- [x] Industry and region preferences
+
+### Navigation
+- [x] Add all routes to App.tsx
+- [ ] Update navigation menu
+- [ ] Test all pages
