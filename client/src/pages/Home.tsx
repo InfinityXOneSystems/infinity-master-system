@@ -113,14 +113,27 @@ const HomePage = () => {
               <span className="text-white/90 text-[10px] md:text-xs tracking-widest uppercase font-bold">System Online v4.2</span>
             </motion.div>
 
+            {/* Lead Sniper Red Circle Logo */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="mb-6 md:mb-8"
+            >
+              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-[0_0_40px_rgba(220,38,38,0.6)] border-2 border-red-500">
+                <div className="w-20 h-20 md:w-28 md:h-28 rounded-full border-4 border-white/20 flex items-center justify-center">
+                  <Zap className="w-10 h-10 md:w-14 md:h-14 text-white" strokeWidth={3} />
+                </div>
+              </div>
+            </motion.div>
+
             <motion.h1 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.1] mb-8 md:mb-10 drop-shadow-2xl font-orbitron"
             >
-              LEAD SNIPER <br />
-              <span className="text-[#39FF14] text-glow">AI AUTOMATION</span>
+              <span className="text-[#39FF14] text-glow">LEAD SNIPER</span>
             </motion.h1>
 
             <motion.div
