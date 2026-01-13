@@ -14,12 +14,12 @@ class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    logger.add('error', 'Uncaught React Error', { error: error.toString(), componentStack: errorInfo.componentStack });
+    logger.error('Uncaught React Error:', error.toString(), errorInfo.componentStack);
     this.setState({ errorInfo });
   }
 
   handleReset = () => {
-    logger.add('info', 'User triggered error boundary reset');
+    logger.info('User triggered error boundary reset');
     this.setState({ hasError: false, error: null, errorInfo: null });
     window.location.reload();
   };

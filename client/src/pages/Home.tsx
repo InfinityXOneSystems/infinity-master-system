@@ -11,48 +11,54 @@ import {
   Sparkles,
   Rocket,
   CreditCard,
-  CheckCircle2,
-  Play,
-  Target
+  CheckCircle2
 } from 'lucide-react';
-// import { Helmet } from 'react-helmet'; // Removed for now
+import { Helmet } from 'react-helmet';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/components/ui/use-toast';
 import NeuralNetworkCanvas from '@/components/NeuralNetworkCanvas';
+import ModeToggle from '@/components/ModeToggle';
 import IntelligencePipeline from '@/components/IntelligencePipeline';
 import WorkflowNeuralGrid from '@/components/WorkflowNeuralGrid';
 import ArchitectAvatar from '@/components/ArchitectAvatar';
 
 const HomePage = () => {
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
+
+  const handleRequestAccess = (e) => {
+    e.preventDefault();
+    toast({
+      title: "Access Requested",
+      description: "Your node request has been queued. We will contact you shortly.",
+      duration: 5000,
+    });
+  };
 
   const features = [
     {
-      title: "Lead Sniper AI",
-      desc: "Autonomous lead generation that never sleeps. Finds, qualifies, and engages prospects 24/7.",
-      icon: <Zap size={24} />,
-      color: "#39FF14",
-      link: "/lead-sniper"
-    },
-    {
-      title: "AI Voice (Echo)",
-      desc: "Natural voice conversations powered by advanced text-to-speech. Your AI speaks like a human.",
-      icon: <Activity size={24} />,
-      color: "#3399FF",
-      link: "/voice"
-    },
-    {
-      title: "Workspace Automation",
-      desc: "Full Google Workspace integration. Gmail, Calendar, Drive, and Keep on autopilot.",
+      title: "Vision Cortex",
+      desc: "The central cognitive engine. Processes multimodal data streams to derive actionable signal and identify high-value opportunities.",
       icon: <Brain size={24} />,
-      color: "#00FFFF",
-      link: "/workspace"
+      color: "#3399FF" 
     },
     {
-      title: "AI Tools Suite",
-      desc: "Invoice generator, proposal writer, investment calculator, and smart notepad.",
+      title: "Quantum X Builder",
+      desc: "Generative architectural engine capable of scaffolding complex software infrastructures and digital assets in milliseconds.",
       icon: <Hammer size={24} />,
-      color: "#D946EF",
-      link: "/tools"
+      color: "#33DDFF" 
+    },
+    {
+      title: "Infinity Intelligence",
+      desc: "Self-evolving knowledge base that learns from every interaction, constantly optimizing strategies for maximum efficiency.",
+      icon: <Sparkles size={24} />,
+      color: "#D946EF" 
+    },
+    {
+      title: "Invention Machine",
+      desc: "Autonomous creation suite that takes verified strategies and automatically builds, validates, and launches fully functional products.",
+      icon: <Rocket size={24} />,
+      color: "#66FF33" 
     }
   ];
 
@@ -84,7 +90,13 @@ const HomePage = () => {
   ];
 
   return (
-    <div className="relative w-full overflow-hidden bg-transparent">
+    <>
+      <Helmet>
+        <title>Infinity X AI | Intelligence Data Network</title>
+        <meta name="description" content="The world's most advanced decentralized intelligence network." />
+      </Helmet>
+      
+      <div className="relative w-full overflow-hidden bg-transparent">
         
         {/* HERO SECTION */}
         <section className="min-h-screen flex flex-col items-center justify-center relative px-4 md:px-6 pt-24 md:pt-32 pb-12">
@@ -102,29 +114,25 @@ const HomePage = () => {
               <span className="text-white/90 text-[10px] md:text-xs tracking-widest uppercase font-bold">System Online v4.2</span>
             </motion.div>
 
-            {/* Lead Sniper Logo - Matching Lead Sniper Page */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="mb-8 md:mb-10 flex items-center gap-4"
-            >
-              <div className="relative">
-                <Target className="w-16 h-16 md:w-20 md:h-20 text-red-500" strokeWidth={2.5} />
-                <div className="absolute -top-1 -right-1 w-4 h-4 bg-[#39FF14] rounded-full animate-pulse shadow-[0_0_15px_rgba(57,255,20,0.8)]" />
-              </div>
-            </motion.div>
-
             <motion.h1 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-wider leading-[1.1] mb-8 md:mb-10 drop-shadow-2xl font-orbitron"
+              className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.1] mb-8 md:mb-10 drop-shadow-2xl"
+              style={{ fontFamily: "'Orbitron', sans-serif" }}
             >
-              LEAD <span className="text-red-500">SNIPER</span>
+              INTELLIGENCE <br />
+              <span className="text-[#3399FF] text-glow">REDEFINED</span>
             </motion.h1>
 
-
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              className="mt-6 mb-10 md:mt-8 md:mb-16 w-full max-w-sm md:max-w-none flex justify-center" 
+            >
+              <ModeToggle />
+            </motion.div>
 
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -132,43 +140,41 @@ const HomePage = () => {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-lg md:text-2xl text-white/80 max-w-3xl font-light leading-relaxed mb-10 md:mb-16 drop-shadow-md px-4"
             >
-              Your autonomous AI partner that finds, qualifies, and engages leads 24/7. 
-              Zero human intervention. Maximum results. Pure automation.
+              We are building the neural architecture for the next generation of business. 
+              Real-time data. Autonomous agents. Absolute clarity.
             </motion.p>
 
-            {/* 4-BUTTON PACK */}
             <motion.div 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-5xl px-4"
+              className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center items-center px-4"
             >
               <Button 
-                onClick={() => setLocation('/lead-sniper')}
-                className="h-14 bg-[#39FF14] hover:bg-[#32cc12] text-black text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.4)] hover:shadow-[0_0_30px_rgba(57,255,20,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
+                size="lg"
+                onClick={() => setLocation('/vision-cortex')}
+                className="bg-[#3399FF] hover:bg-[#2288EE] text-white px-8 py-6 text-lg rounded-full shadow-[0_0_20px_rgba(51,153,255,0.4)] hover:shadow-[0_0_40px_rgba(51,153,255,0.6)] transition-all flex items-center gap-3 w-full sm:w-auto justify-center touch-target"
               >
-                <Zap size={18} /> Start Lead Sniper
+                <Brain size={20} />
+                Vision Cortex
               </Button>
-              
               <Button 
-                onClick={() => setLocation('/tools')}
-                className="h-14 bg-[#3399FF] hover:bg-[#2288EE] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(51,153,255,0.4)] hover:shadow-[0_0_30px_rgba(51,153,255,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
+                size="lg"
+                variant="outline"
+                onClick={() => setLocation('/pricing')}
+                className="border-[#66FF33] text-[#66FF33] hover:bg-[#66FF33] hover:text-black bg-black/40 backdrop-blur-sm px-8 py-6 text-lg rounded-full flex items-center gap-3 w-full sm:w-auto justify-center transition-all shadow-[0_0_15px_rgba(102,255,51,0.2)] hover:shadow-[0_0_30px_rgba(102,255,51,0.5)] font-bold uppercase tracking-wide touch-target"
               >
-                <Hammer size={18} /> AI Tools
+                <CreditCard size={20} />
+                Sign Up Now
               </Button>
-
               <Button 
-                onClick={() => setLocation('/workspace')}
-                className="h-14 bg-[#00FFFF] hover:bg-[#00DDDD] text-black text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.4)] hover:shadow-[0_0_30px_rgba(0,255,255,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
+                size="lg"
+                variant="ghost"
+                onClick={() => setLocation('/quantum-x-builder')}
+                className="text-white hover:text-white hover:bg-white/10 px-8 py-6 text-lg rounded-full flex items-center gap-3 w-full sm:w-auto justify-center touch-target"
               >
-                <Brain size={18} /> Workspace
-              </Button>
-
-              <Button 
-                onClick={() => setLocation('/auth')}
-                className="h-14 bg-[#000] border border-[#39FF14] hover:bg-[#39FF14] text-[#39FF14] hover:text-black text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.4)] hover:shadow-[0_0_30px_rgba(57,255,20,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
-              >
-                <Sparkles size={18} /> Sign Up Free
+                <Hammer size={20} />
+                Quantum X
               </Button>
             </motion.div>
           </div>
@@ -176,7 +182,7 @@ const HomePage = () => {
           <div className="flex justify-center mt-16 md:mt-24 mb-12 relative z-10 w-full px-4">
              <div className="max-w-4xl text-center">
                <h3 className="text-lg md:text-2xl font-medium leading-tight text-white/90 drop-shadow-lg">
-                 <span className="text-glow-green">Find leads while you sleep.</span> Your AI agent <span className="text-glow-green">never stops hunting.</span>
+                 <span className="text-glow-green">Unlock your mind & Ideas and remove the noise</span> and <span className="text-glow-green">unleash your inner genius</span>
                </h3>
              </div>
           </div>
@@ -203,6 +209,7 @@ const HomePage = () => {
                   Unleash your inner genius with Clarity and Signal
                 </h2>
               </div>
+              <div className="h-1 w-20 bg-[#66FF33] shadow-[0_0_10px_rgba(102,255,51,0.6)] mx-auto mt-4" />
             </div>
 
             <div className="mb-16 md:mb-24">
@@ -215,21 +222,43 @@ const HomePage = () => {
                   key={i}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -5 }}
+                  whileHover={{ 
+                    y: -5,
+                    backgroundColor: `rgba(20, 20, 30, 0.8)`
+                  }}
                   transition={{ delay: i * 0.1, duration: 0.3 }}
                   className="glass-panel p-6 md:p-8 rounded-2xl transition-all duration-300 group shadow-lg cursor-pointer h-full flex flex-col"
-                  style={{ ['--card-color' as any]: feature.color } as React.CSSProperties}
-                  onClick={() => setLocation(feature.link)}
+                  style={{ '--card-color': feature.color }}
+                  onClick={() => {
+                     if (feature.title.includes("Vision")) setLocation('/vision-cortex');
+                     if (feature.title.includes("Quantum")) setLocation('/quantum-x-builder');
+                     if (feature.title.includes("Intelligence")) setLocation('/intelligence');
+                     if (feature.title.includes("Invention")) setLocation('/future');
+                  }}
                 >
                   <motion.div 
                     className="mb-6 p-4 rounded-xl w-fit transition-all duration-300 ring-1 ring-white/10 bg-white/5"
                     style={{ color: feature.color }}
-                    whileHover={{ backgroundColor: feature.color, color: '#ffffff', boxShadow: `0 0 20px ${feature.color}60` }}
+                    whileHover={{
+                      backgroundColor: feature.color,
+                      color: '#ffffff',
+                      boxShadow: `0 0 20px ${feature.color}60`
+                    }}
                   >
                     {feature.icon}
                   </motion.div>
-                  <h3 className="text-xl font-bold mb-3 text-white transition-colors duration-300 group-hover:text-[var(--card-color)]">{feature.title}</h3>
-                  <p className="text-white/70 text-sm leading-relaxed group-hover:text-white transition-colors flex-grow">{feature.desc}</p>
+                  
+                  <h3 
+                    className="text-xl font-bold mb-3 text-white transition-colors duration-300 group-hover:text-[var(--card-color)]"
+                  >
+                    {feature.title}
+                  </h3>
+                  
+                  <p className="text-white/70 text-sm leading-relaxed group-hover:text-white transition-colors flex-grow">
+                    {feature.desc}
+                  </p>
+                  
+                  <div className="mt-6 w-8 h-1 rounded-full bg-white/10 group-hover:bg-[var(--card-color)] transition-colors duration-300" />
                 </motion.div>
               ))}
             </div>
@@ -290,7 +319,7 @@ const HomePage = () => {
           </div>
         </section>
 
-        {/* ARCHITECTS / TEAM SECTION - Restored */}
+        {/* TEAM */}
         <section className="py-16 md:py-32 relative">
           <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
             <div className="text-center mb-16 md:mb-20">
@@ -339,7 +368,12 @@ const HomePage = () => {
               <form onSubmit={handleRequestAccess} className="max-w-md mx-auto mb-12 space-y-4 text-left">
                 <div>
                   <label className="text-xs uppercase font-bold text-[#3399FF] ml-1 mb-2 block tracking-wider">Work Email</label>
-                  <input type="email" placeholder="name@company.com" required className="w-full px-6 py-4 rounded-xl bg-black/40 border border-silver-border-color focus:border-[#3399FF] focus:ring-1 focus:ring-[#3399FF] outline-none transition-all text-white placeholder:text-white/20 shadow-inner backdrop-blur-sm" />
+                  <input 
+                    type="email" 
+                    placeholder="name@company.com" 
+                    required
+                    className="w-full px-6 py-4 rounded-xl bg-black/40 border border-silver-border-color focus:border-[#3399FF] focus:ring-1 focus:ring-[#3399FF] outline-none transition-all text-white placeholder:text-white/20 shadow-inner backdrop-blur-sm"
+                  />
                 </div>
                 <Button type="submit" className="w-full bg-[#3399FF] hover:bg-[#2288EE] py-6 text-lg rounded-xl shadow-[0_0_20px_rgba(51,153,255,0.4)] hover:scale-[1.02] transition-all duration-300 touch-target">
                   Request Access
@@ -354,79 +388,8 @@ const HomePage = () => {
           </div>
         </section>
 
-        {/* PWA Download Button - Fixed Bottom Right */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.6 }}
-          className="fixed bottom-6 right-6 z-50"
-        >
-          <DownloadFutureButton />
-        </motion.div>
-
-    </div>
-  );
-};
-
-// PWA Download Button Component
-const DownloadFutureButton = () => {
-  const [deferredPrompt, setDeferredPrompt] = React.useState<any>(null);
-  const [isInstallable, setIsInstallable] = React.useState(false);
-
-  React.useEffect(() => {
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-      setIsInstallable(true);
-    };
-
-    window.addEventListener('beforeinstallprompt', handler);
-    return () => window.removeEventListener('beforeinstallprompt', handler);
-  }, []);
-
-  const handleInstall = async () => {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') {
-        setIsInstallable(false);
-      }
-      setDeferredPrompt(null);
-    }
-  };
-
-  // Always show button for demo purposes
-  return (
-    <motion.button
-      onClick={handleInstall}
-      whileHover={{ scale: 1.02, boxShadow: '0 0 25px rgba(57,255,20,0.4)' }}
-      whileTap={{ scale: 0.98 }}
-      className="relative px-4 py-2.5 rounded-lg text-white font-medium text-xs uppercase tracking-wider transition-all duration-300 flex items-center gap-2 overflow-hidden"
-      style={{
-        background: 'linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(20,20,20,0.95) 100%)',
-        backdropFilter: 'blur(20px)',
-        border: '1px solid transparent',
-        backgroundClip: 'padding-box',
-      }}
-    >
-      {/* Neon green gradient border */}
-      <span 
-        className="absolute inset-0 rounded-lg pointer-events-none"
-        style={{
-          background: 'linear-gradient(135deg, #39FF14 0%, #00FF88 50%, #39FF14 100%)',
-          padding: '1px',
-          mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-          maskComposite: 'xor',
-          WebkitMaskComposite: 'xor',
-        }}
-      />
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#39FF14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-        <polyline points="7 10 12 15 17 10" />
-        <line x1="12" y1="15" x2="12" y2="3" />
-      </svg>
-      <span className="text-white">Download Your Future</span>
-    </motion.button>
+      </div>
+    </>
   );
 };
 

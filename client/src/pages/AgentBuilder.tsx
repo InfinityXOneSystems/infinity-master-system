@@ -1,293 +1,294 @@
-import { useState } from "react";
-import { useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Loader2, Sparkles, Plus, Check, Search, User } from "lucide-react";
-import { trpc } from "@/lib/trpc";
-import { useAuth } from "@/_core/hooks/useAuth";
-import { getLoginUrl } from "@/const";
+import React, { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import NeuralNetworkCanvas from '@/components/NeuralNetworkCanvas';
+import HumanoidAgent3D from '@/components/HumanoidAgent3D';
+import { INDUSTRY_AGENTS, IndustryAgent } from '@/data/industryAgents';
+import { ChevronLeft, ChevronRight, Sparkles, Plus } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
-export default function AgentBuilder() {
-  const { user, isAuthenticated } = useAuth();
-  const [, setLocation] = useLocation();
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedAgent, setSelectedAgent] = useState<number | null>(null);
-  const [isCreatingCustom, setIsCreatingCustom] = useState(false);
-  const [customAgent, setCustomAgent] = useState({
-    name: "",
-    title: "",
-    specialty: "",
-    description: "",
-    personality: "",
-    systemPrompt: "",
-  });
+const AgentBuilder = () => {
+  const [selectedAgent, setSelectedAgent] = useState<IndustryAgent>(INDUSTRY_AGENTS[0]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isCustomMode, setIsCustomMode] = useState(false);
+  const carouselRef = useRef<HTMLDivElement>(null);
 
-  const { data: agents, isLoading } = trpc.agents.list.useQuery();
-  const createAgent = trpc.agents.create.useMutation();
-
-  const filteredAgents = agents?.filter(agent =>
-    agent.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    agent.specialty.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    agent.description.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  const handleSelectAgent = (agentId: number) => {
-    setSelectedAgent(agentId);
-    // In a real app, this would save the selection and navigate to the dashboard
-    setTimeout(() => {
-      setLocation("/");
-    }, 500);
+  const handlePrevious = () => {
+    const newIndex = currentIndex === 0 ? INDUSTRY_AGENTS.length - 1 : currentIndex - 1;
+    setCurrentIndex(newIndex);
+    setSelectedAgent(INDUSTRY_AGENTS[newIndex]);
   };
 
-  const handleCreateCustomAgent = async () => {
-    if (!isAuthenticated) return;
-    
-    try {
-      const result = await createAgent.mutateAsync(customAgent);
-      setSelectedAgent(result.id);
-      setIsCreatingCustom(false);
-      setTimeout(() => {
-        setLocation("/");
-      }, 500);
-    } catch (error) {
-      console.error("Failed to create agent:", error);
-    }
+  const handleNext = () => {
+    const newIndex = currentIndex === INDUSTRY_AGENTS.length - 1 ? 0 : currentIndex + 1;
+    setCurrentIndex(newIndex);
+    setSelectedAgent(INDUSTRY_AGENTS[newIndex]);
   };
 
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-[#001a33] via-[#002b4d] to-[#003d1a] text-white relative overflow-hidden flex items-center justify-center">
-        {/* Background Glows */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-br from-blue-500/20 to-transparent blur-3xl" />
-          <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-green-500/20 to-transparent blur-3xl" />
-        </div>
-        
-        <Card className="bg-white/5 border-white/10 max-w-md w-full mx-4 relative z-10">
-          <CardHeader className="text-center">
-            <Sparkles className="w-12 h-12 mx-auto mb-4 text-green-400" />
-            <CardTitle className="text-2xl text-white">Choose Your Agent</CardTitle>
-            <CardDescription className="text-gray-300">
-              Please log in to select or create your AI agent
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild className="w-full bg-green-500 hover:bg-green-600 text-black">
-              <a href={getLoginUrl()}>Login to Continue</a>
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+  const handleSelectAgent = (agent: IndustryAgent, index: number) => {
+    setSelectedAgent(agent);
+    setCurrentIndex(index);
+    setIsCustomMode(false);
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001a33] via-[#002b4d] to-[#003d1a] text-white relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-br from-blue-500/20 to-transparent blur-3xl" />
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-green-500/20 to-transparent blur-3xl" />
+    <div className="fixed inset-0 bg-black text-white flex overflow-hidden">
+      {/* Neural Network Background */}
+      <div className="fixed inset-0 z-0">
+        <NeuralNetworkCanvas />
       </div>
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black/30 pointer-events-none z-0" />
 
-      <div className="relative z-10 container mx-auto px-4 py-12">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-4">
-            Choose Your AI Agent
-          </h1>
-          <p className="text-gray-300 max-w-2xl mx-auto">
-            Select from 20 world-class expert agents, each modeled after industry leaders, or create your own custom agent
-          </p>
+      <div className="relative z-10 w-full h-full flex">
+        {/* Left Side - 3D Agent Visualization */}
+        <div className="w-1/3 flex flex-col items-center justify-center p-8 border-r border-white/10 bg-black/20 backdrop-blur-xl">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedAgent.id}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              transition={{ duration: 0.5 }}
+              className="w-full h-full flex items-center justify-center"
+            >
+              <HumanoidAgent3D
+                agentName={selectedAgent.name}
+                agentColor={selectedAgent.color}
+                className="w-full max-w-md"
+              />
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        <Tabs defaultValue="celebrity" className="max-w-7xl mx-auto">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2 mb-8 bg-white/5 border border-white/10">
-            <TabsTrigger value="celebrity" className="data-[state=active]:bg-green-500 data-[state=active]:text-black">
-              Celebrity Agents
-            </TabsTrigger>
-            <TabsTrigger value="custom" className="data-[state=active]:bg-green-500 data-[state=active]:text-black">
-              Create Custom
-            </TabsTrigger>
-          </TabsList>
+        {/* Right Side - Agent Info & Carousel */}
+        <div className="flex-1 flex flex-col overflow-hidden">
+          {/* Header */}
+          <div className="p-8 border-b border-white/10 bg-black/20 backdrop-blur-xl">
+            <motion.h1
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-4xl font-bold mb-2"
+              style={{ fontFamily: "'Orbitron', sans-serif" }}
+            >
+              <span className="text-[#3399FF] text-glow">AGENT</span> BUILDER
+            </motion.h1>
+            <p className="text-white/70">Choose from 20 industry-leading AI agents or build your own</p>
+          </div>
 
-          <TabsContent value="celebrity">
-            {/* Search */}
-            <div className="max-w-2xl mx-auto mb-8">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-                <Input
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by name, specialty, or expertise..."
-                  className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-gray-500"
-                />
+          {/* Agent Statistics Panel */}
+          <div className="flex-1 overflow-y-auto p-8 space-y-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedAgent.id}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+                className="space-y-6"
+              >
+                {/* Agent Header */}
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl">
+                  <div className="flex items-start justify-between mb-4">
+                    <div>
+                      <h2 className="text-3xl font-bold mb-2" style={{ color: selectedAgent.color }}>
+                        {selectedAgent.name}
+                      </h2>
+                      <p className="text-white/60 text-sm mb-1">Inspired by {selectedAgent.inspiredBy}</p>
+                      <p className="text-white/80 font-medium">{selectedAgent.industry}</p>
+                    </div>
+                    <motion.div
+                      className="px-4 py-2 rounded-xl"
+                      style={{
+                        background: `${selectedAgent.color}20`,
+                        border: `2px solid ${selectedAgent.color}`,
+                        boxShadow: `0 0 20px ${selectedAgent.color}40`
+                      }}
+                      whileHover={{ scale: 1.05 }}
+                    >
+                      <Sparkles className="w-6 h-6" style={{ color: selectedAgent.color }} />
+                    </motion.div>
+                  </div>
+                  <p className="text-lg italic text-white/90">"{selectedAgent.tagline}"</p>
+                </div>
+
+                {/* About */}
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl">
+                  <h3 className="text-xl font-bold mb-3 text-white/90">About</h3>
+                  <p className="text-white/80 leading-relaxed">{selectedAgent.about}</p>
+                </div>
+
+                {/* Specialties */}
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl">
+                  <h3 className="text-xl font-bold mb-3 text-white/90">Specialties</h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    {selectedAgent.specialties.map((specialty, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="px-4 py-2 rounded-lg bg-white/5 border border-white/10 text-sm text-white/90"
+                      >
+                        {specialty}
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Skills */}
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl">
+                  <h3 className="text-xl font-bold mb-3 text-white/90">Skills</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedAgent.skills.map((skill, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="px-3 py-1 rounded-full text-xs font-medium"
+                        style={{
+                          background: `${selectedAgent.color}20`,
+                          border: `1px solid ${selectedAgent.color}40`,
+                          color: selectedAgent.color
+                        }}
+                      >
+                        {skill}
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Personality Traits */}
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl">
+                  <h3 className="text-xl font-bold mb-3 text-white/90">Personality Traits</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedAgent.personalityTraits.map((trait, index) => (
+                      <motion.div
+                        key={index}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="px-4 py-2 rounded-lg bg-white/10 text-sm text-white/90"
+                      >
+                        {trait}
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Core Beliefs */}
+                <div className="p-6 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl">
+                  <h3 className="text-xl font-bold mb-3 text-white/90">Core Beliefs</h3>
+                  <ul className="space-y-2">
+                    {selectedAgent.coreBeliefs.map((belief, index) => (
+                      <motion.li
+                        key={index}
+                        initial={{ opacity: 0, x: -10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="flex items-start gap-3"
+                      >
+                        <div
+                          className="w-2 h-2 rounded-full mt-2 flex-shrink-0"
+                          style={{ backgroundColor: selectedAgent.color, boxShadow: `0 0 10px ${selectedAgent.color}` }}
+                        />
+                        <p className="text-white/80">{belief}</p>
+                      </motion.li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Carousel */}
+          <div className="p-6 border-t border-white/10 bg-black/20 backdrop-blur-xl">
+            {/* Build My Own Agent Button */}
+            <motion.button
+              onClick={() => setIsCustomMode(true)}
+              className="w-full mb-4 px-6 py-4 rounded-xl flex items-center justify-center gap-3 font-bold text-white overflow-hidden"
+              style={{
+                background: 'linear-gradient(135deg, #9333EA 0%, #D946EF 50%, #EC4899 100%)',
+                border: '2px solid #D946EF',
+                boxShadow: '0 0 30px rgba(217, 70, 239, 0.5)'
+              }}
+              whileHover={{
+                scale: 1.02,
+                boxShadow: '0 0 40px rgba(217, 70, 239, 0.7)'
+              }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <Plus className="w-5 h-5" />
+              <span>Build My Own Agent</span>
+            </motion.button>
+
+            {/* Agent Carousel */}
+            <div className="relative">
+              <div className="flex items-center gap-4">
+                <motion.button
+                  onClick={handlePrevious}
+                  className="p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </motion.button>
+
+                <div className="flex-1 overflow-hidden">
+                  <div
+                    ref={carouselRef}
+                    className="flex gap-4 overflow-x-auto scrollbar-hide scroll-smooth"
+                    style={{ scrollSnapType: 'x mandatory' }}
+                  >
+                    {INDUSTRY_AGENTS.map((agent, index) => (
+                      <motion.div
+                        key={agent.id}
+                        onClick={() => handleSelectAgent(agent, index)}
+                        className="flex-shrink-0 w-32 cursor-pointer"
+                        style={{ scrollSnapAlign: 'start' }}
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                      >
+                        <div
+                          className="relative p-4 rounded-xl transition-all duration-300"
+                          style={{
+                            background: selectedAgent.id === agent.id ? `${agent.color}20` : 'rgba(255,255,255,0.05)',
+                            border: selectedAgent.id === agent.id ? `2px solid ${agent.color}` : '2px solid rgba(255,255,255,0.1)',
+                            boxShadow: selectedAgent.id === agent.id ? `0 0 30px ${agent.color}60` : 'none'
+                          }}
+                        >
+                          {/* Agent Avatar Placeholder */}
+                          <div
+                            className="w-full aspect-square rounded-lg mb-2 flex items-center justify-center"
+                            style={{
+                              background: `linear-gradient(135deg, ${agent.color}40, ${agent.color}20)`,
+                              border: `1px solid ${agent.color}60`
+                            }}
+                          >
+                            <Sparkles className="w-8 h-8" style={{ color: agent.color }} />
+                          </div>
+                          <p className="text-xs font-bold text-center truncate text-white/90">{agent.name}</p>
+                          <p className="text-[10px] text-center text-white/60 truncate">{agent.industry.split(' ')[0]}</p>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+
+                <motion.button
+                  onClick={handleNext}
+                  className="p-3 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </motion.button>
               </div>
             </div>
-
-            {/* Agents Grid */}
-            {isLoading ? (
-              <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-8 h-8 animate-spin text-green-400" />
-              </div>
-            ) : (
-              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {filteredAgents?.map((agent) => (
-                  <Card
-                    key={agent.id}
-                    className={`bg-white/5 border-white/10 hover:bg-white/10 transition-all cursor-pointer ${
-                      selectedAgent === agent.id ? "ring-2 ring-green-500" : ""
-                    }`}
-                    onClick={() => handleSelectAgent(agent.id)}
-                  >
-                    <CardHeader>
-                      <div className="flex items-start justify-between mb-3">
-                        {agent.avatar ? (
-                          <img
-                            src={agent.avatar}
-                            alt={agent.name}
-                            className="w-16 h-16 rounded-full border-2 border-green-500"
-                          />
-                        ) : (
-                          <div className="w-16 h-16 rounded-full bg-green-500/20 border-2 border-green-500 flex items-center justify-center">
-                            <User className="w-8 h-8 text-green-400" />
-                          </div>
-                        )}
-                        {selectedAgent === agent.id && (
-                          <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center">
-                            <Check className="w-4 h-4 text-black" />
-                          </div>
-                        )}
-                      </div>
-                      <CardTitle className="text-lg text-white">{agent.name}</CardTitle>
-                      <CardDescription className="text-xs text-gray-400">
-                        {agent.title}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <Badge variant="outline" className="mb-3 border-green-500 text-green-400">
-                        {agent.specialty}
-                      </Badge>
-                      <p className="text-sm text-gray-300 line-clamp-3">
-                        {agent.description}
-                      </p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            )}
-          </TabsContent>
-
-          <TabsContent value="custom">
-            <Card className="max-w-2xl mx-auto bg-white/5 border-white/10">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">
-                  <Plus className="w-5 h-5 text-green-400" />
-                  Create Your Custom Agent
-                </CardTitle>
-                <CardDescription className="text-gray-400">
-                  Design an AI agent with your own specifications and personality
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <label className="text-sm font-medium text-white mb-2 block">
-                    Agent Name
-                  </label>
-                  <Input
-                    value={customAgent.name}
-                    onChange={(e) => setCustomAgent({ ...customAgent, name: e.target.value })}
-                    placeholder="e.g., Dr. Sarah Chen"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-gray-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-sm font-medium text-white mb-2 block">
-                    Title / Role
-                  </label>
-                  <Input
-                    value={customAgent.title}
-                    onChange={(e) => setCustomAgent({ ...customAgent, title: e.target.value })}
-                    placeholder="e.g., AI Research Scientist"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-gray-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-sm font-medium text-white mb-2 block">
-                    Specialty
-                  </label>
-                  <Input
-                    value={customAgent.specialty}
-                    onChange={(e) => setCustomAgent({ ...customAgent, specialty: e.target.value })}
-                    placeholder="e.g., Machine Learning & Data Science"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-gray-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-sm font-medium text-white mb-2 block">
-                    Description
-                  </label>
-                  <Textarea
-                    value={customAgent.description}
-                    onChange={(e) => setCustomAgent({ ...customAgent, description: e.target.value })}
-                    placeholder="Describe your agent's expertise and approach..."
-                    className="min-h-[100px] bg-white/5 border-white/10 text-white placeholder:text-gray-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-sm font-medium text-white mb-2 block">
-                    Personality Traits (JSON)
-                  </label>
-                  <Textarea
-                    value={customAgent.personality}
-                    onChange={(e) => setCustomAgent({ ...customAgent, personality: e.target.value })}
-                    placeholder='{"traits": ["analytical", "creative"], "style": "direct", "focus": "innovation"}'
-                    className="min-h-[80px] bg-white/5 border-white/10 text-white placeholder:text-gray-500 font-mono text-xs"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-sm font-medium text-white mb-2 block">
-                    System Prompt
-                  </label>
-                  <Textarea
-                    value={customAgent.systemPrompt}
-                    onChange={(e) => setCustomAgent({ ...customAgent, systemPrompt: e.target.value })}
-                    placeholder="You are [name]. Focus on [specialty]. Your approach is [style]..."
-                    className="min-h-[120px] bg-white/5 border-white/10 text-white placeholder:text-gray-500"
-                  />
-                </div>
-
-                <Button
-                  onClick={handleCreateCustomAgent}
-                  disabled={!customAgent.name || !customAgent.title || !customAgent.specialty || createAgent.isPending}
-                  className="w-full bg-green-500 hover:bg-green-600 text-black"
-                >
-                  {createAgent.isPending ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Creating Agent...
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles className="w-4 h-4 mr-2" />
-                      Create Agent
-                    </>
-                  )}
-                </Button>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
+          </div>
+        </div>
       </div>
     </div>
   );
-}
+};
+
+export default AgentBuilder;
