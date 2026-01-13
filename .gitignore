@@ -41,3 +41,7 @@ Thumbs.db
 *.log
 .cache/
 node_modules/
+
+# Node modules
+node_modules/
+frontend_infinity/node_modules/
