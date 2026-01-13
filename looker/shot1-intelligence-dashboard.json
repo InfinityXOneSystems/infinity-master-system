@@ -1,0 +1,170 @@
+{
+  "dashboardName": "InfinityXOne Intelligence Dashboard",
+  "theme": "dark-neon",
+  "dataSource": {
+    "type": "bigquery",
+    "projectId": "infinity-x-one-systems",
+    "dataset": "intelligence_data_v1",
+    "table": "leads_production"
+  },
+  "layout": {
+    "type": "grid",
+    "columns": 12,
+    "backgroundColor": "#000000"
+  },
+  "widgets": [
+    {
+      "id": "leads-scanned",
+      "type": "scorecard",
+      "position": { "x": 0, "y": 0, "w": 6, "h": 3 },
+      "title": "Leads Scanned",
+      "query": "SELECT COUNT(*) as total_leads FROM `infinity-x-one-systems.intelligence_data_v1.leads_production`",
+      "metric": "total_leads",
+      "format": "#,##0",
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "3px solid #00E5FF",
+        "borderRadius": "16px",
+        "boxShadow": "0 0 40px rgba(0, 229, 255, 0.4)",
+        "padding": "32px"
+      },
+      "valueStyle": {
+        "fontSize": "4rem",
+        "fontWeight": "700",
+        "color": "#00E5FF",
+        "textShadow": "0 0 30px #00E5FF, 0 0 60px #00E5FF",
+        "animation": "pulse 2s ease-in-out infinite"
+      },
+      "labelStyle": {
+        "fontSize": "1.2rem",
+        "color": "#FFFFFF",
+        "textTransform": "uppercase",
+        "letterSpacing": "3px",
+        "marginTop": "16px"
+      }
+    },
+    {
+      "id": "revenue-pipeline",
+      "type": "scorecard",
+      "position": { "x": 6, "y": 0, "w": 6, "h": 3 },
+      "title": "Revenue in Pipeline",
+      "query": "SELECT SUM(ai_valuation) as total_revenue FROM `infinity-x-one-systems.intelligence_data_v1.leads_production` WHERE outreach_status IN ('Contacted', 'Responded', 'Meeting_Scheduled', 'Proposal_Sent')",
+      "metric": "total_revenue",
+      "format": "$#,##0",
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "3px solid #39FF14",
+        "borderRadius": "16px",
+        "boxShadow": "0 0 40px rgba(57, 255, 20, 0.4)",
+        "padding": "32px"
+      },
+      "valueStyle": {
+        "fontSize": "4rem",
+        "fontWeight": "700",
+        "color": "#39FF14",
+        "textShadow": "0 0 30px #39FF14, 0 0 60px #39FF14",
+        "animation": "pulse 2s ease-in-out infinite"
+      },
+      "labelStyle": {
+        "fontSize": "1.2rem",
+        "color": "#FFFFFF",
+        "textTransform": "uppercase",
+        "letterSpacing": "3px",
+        "marginTop": "16px"
+      }
+    },
+    {
+      "id": "industry-breakdown",
+      "type": "pie-chart",
+      "position": { "x": 0, "y": 3, "w": 6, "h": 5 },
+      "title": "Leads by Industry",
+      "query": "SELECT industry, COUNT(*) as count FROM `infinity-x-one-systems.intelligence_data_v1.leads_production` GROUP BY industry ORDER BY count DESC",
+      "dimension": "industry",
+      "metric": "count",
+      "colors": ["#00E5FF", "#39FF14", "#FF3366", "#FFB366", "#9D4EDD", "#06FFA5", "#FF006E"],
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "2px solid #00E5FF",
+        "borderRadius": "12px",
+        "boxShadow": "0 0 30px rgba(0, 229, 255, 0.3)"
+      },
+      "legend": {
+        "position": "right",
+        "color": "#FFFFFF",
+        "fontSize": "0.9rem"
+      },
+      "donutHole": 0.5,
+      "glowEffect": true
+    },
+    {
+      "id": "distress-score-distribution",
+      "type": "bar-chart",
+      "position": { "x": 6, "y": 3, "w": 6, "h": 5 },
+      "title": "Distress Score Distribution",
+      "query": "SELECT CASE WHEN distress_score >= 80 THEN '80-100 (Hot)' WHEN distress_score >= 60 THEN '60-79 (Warm)' WHEN distress_score >= 40 THEN '40-59 (Cold)' ELSE '0-39 (Skip)' END as score_range, COUNT(*) as count FROM `infinity-x-one-systems.intelligence_data_v1.leads_production` GROUP BY score_range ORDER BY MIN(distress_score) DESC",
+      "xAxis": "score_range",
+      "yAxis": "count",
+      "colors": ["#39FF14", "#00E5FF", "#FFB366", "#666666"],
+      "barStyle": {
+        "borderRadius": "8px 8px 0 0",
+        "glowEffect": true
+      },
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "2px solid #39FF14",
+        "borderRadius": "12px",
+        "boxShadow": "0 0 30px rgba(57, 255, 20, 0.3)"
+      },
+      "gridLines": {
+        "color": "rgba(0, 229, 255, 0.1)"
+      }
+    },
+    {
+      "id": "outreach-status",
+      "type": "funnel-chart",
+      "position": { "x": 0, "y": 8, "w": 6, "h": 5 },
+      "title": "Outreach Funnel",
+      "query": "SELECT outreach_status, COUNT(*) as count FROM `infinity-x-one-systems.intelligence_data_v1.leads_production` WHERE outreach_status IN ('New', 'Contacted', 'Responded', 'Meeting_Scheduled', 'Proposal_Sent', 'Closed') GROUP BY outreach_status ORDER BY CASE outreach_status WHEN 'New' THEN 1 WHEN 'Contacted' THEN 2 WHEN 'Responded' THEN 3 WHEN 'Meeting_Scheduled' THEN 4 WHEN 'Proposal_Sent' THEN 5 WHEN 'Closed' THEN 6 END",
+      "dimension": "outreach_status",
+      "metric": "count",
+      "colors": ["#00E5FF", "#06FFA5", "#39FF14", "#FFB366", "#FF3366", "#9D4EDD"],
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "2px solid #00E5FF",
+        "borderRadius": "12px",
+        "boxShadow": "0 0 30px rgba(0, 229, 255, 0.3)"
+      }
+    },
+    {
+      "id": "recent-leads",
+      "type": "table",
+      "position": { "x": 6, "y": 8, "w": 6, "h": 5 },
+      "title": "Recent High-Value Leads",
+      "query": "SELECT company_name, industry, distress_score, ai_valuation, outreach_status, DATE(timestamp) as date FROM `infinity-x-one-systems.intelligence_data_v1.leads_production` WHERE distress_score >= 70 ORDER BY timestamp DESC LIMIT 10",
+      "columns": [
+        { "field": "company_name", "label": "Company", "width": "25%" },
+        { "field": "industry", "label": "Industry", "width": "20%" },
+        { "field": "distress_score", "label": "Score", "width": "10%", "format": "#0", "color": "#39FF14" },
+        { "field": "ai_valuation", "label": "Value", "width": "15%", "format": "$#,##0", "color": "#00E5FF" },
+        { "field": "outreach_status", "label": "Status", "width": "20%" },
+        { "field": "date", "label": "Date", "width": "10%" }
+      ],
+      "rowStyle": {
+        "backgroundColor": "rgba(0, 229, 255, 0.05)",
+        "borderBottom": "1px solid rgba(0, 229, 255, 0.2)"
+      },
+      "headerStyle": {
+        "backgroundColor": "rgba(0, 229, 255, 0.1)",
+        "color": "#00E5FF",
+        "fontWeight": "700"
+      },
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "2px solid #00E5FF",
+        "borderRadius": "12px",
+        "boxShadow": "0 0 30px rgba(0, 229, 255, 0.3)"
+      }
+    }
+  ],
+  "customCSS": "/* Shot 1: Dark Neon Theme */\n\n:root {\n  --neon-blue: #00E5FF;\n  --neon-green: #39FF14;\n  --neon-red: #FF3366;\n  --neon-orange: #FFB366;\n  --true-black: #000000;\n}\n\nbody {\n  background-color: var(--true-black);\n  color: #FFFFFF;\n  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;\n}\n\n/* Animated grid background */\nbody::before {\n  content: '';\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background-image: \n    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),\n    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);\n  background-size: 50px 50px;\n  z-index: -1;\n  animation: grid-pulse 4s ease-in-out infinite;\n}\n\n@keyframes grid-pulse {\n  0%, 100% { opacity: 0.3; }\n  50% { opacity: 0.6; }\n}\n\n@keyframes pulse {\n  0%, 100% {\n    opacity: 1;\n    text-shadow: 0 0 20px currentColor;\n  }\n  50% {\n    opacity: 0.8;\n    text-shadow: 0 0 40px currentColor, 0 0 60px currentColor;\n  }\n}\n\n.widget-title {\n  color: var(--neon-blue);\n  font-size: 1.1rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 2px;\n  margin-bottom: 16px;\n}\n\n::-webkit-scrollbar {\n  width: 8px;\n  height: 8px;\n}\n\n::-webkit-scrollbar-track {\n  background: var(--true-black);\n}\n\n::-webkit-scrollbar-thumb {\n  background: var(--neon-blue);\n  border-radius: 4px;\n  box-shadow: 0 0 10px var(--neon-blue);\n}\n\n::-webkit-scrollbar-thumb:hover {\n  background: var(--neon-green);\n  box-shadow: 0 0 15px var(--neon-green);\n}"
+}
