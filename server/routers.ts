@@ -7,6 +7,7 @@ import * as db from "./db";
 import * as VisionCortex from "./services/VisionCortexService";
 import * as LeadSniper from "./services/LeadSniperService";
 import { crmRouter, calendarRouter, keepRouter, workflowRouter } from "./routers/workflow";
+import { nocodeRouter } from "./routers/nocode";
 import { PRICING_TIERS, getTierById, formatPrice } from "./stripe/products";
 import { stripe } from "./stripe/client";
 
@@ -301,6 +302,9 @@ export const appRouter = router({
         });
       }),
   }),
+
+  // No-Code Builder router
+  nocode: nocodeRouter,
 
   // Subscription and Pricing router
   subscription: router({
