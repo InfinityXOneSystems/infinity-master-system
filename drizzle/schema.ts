@@ -427,3 +427,44 @@ export const userVault = mysqlTable("userVault", {
 
 export type UserVault = typeof userVault.$inferSelect;
 export type InsertUserVault = typeof userVault.$inferInsert;
+
+
+// Agent Memory & Blueprints for Multi-Tenant SaaS
+export const agentMemory = mysqlTable('agent_memory', {
+  id: varchar('id', { length: 191 }).primaryKey(),
+  userId: varchar('user_id', { length: 191 }).notNull(),
+  conversationId: varchar('conversation_id', { length: 191 }).notNull(),
+  role: varchar('role', { length: 50 }).notNull(), // 'user' | 'assistant' | 'system'
+  content: text('content').notNull(),
+  metadata: json('metadata'), // { tokens, model, temperature, etc. }
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+});
+
+export const agentBlueprints = mysqlTable('agent_blueprints', {
+  id: varchar('id', { length: 191 }).primaryKey(),
+  industry: varchar('industry', { length: 100 }).notNull(),
+  name: varchar('name', { length: 255 }).notNull(),
+  description: text('description').notNull(),
+  personality: json('personality').notNull(), // { tone, style, expertise, etc. }
+  tools: json('tools').notNull(), // Array of enabled tools
+  workflows: json('workflows').notNull(), // Pre-configured workflows
+  prompts: json('prompts').notNull(), // System prompts and templates
+  isActive: boolean('is_active').notNull().default(true),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow().onUpdateNow(),
+});
+
+export const userAgents = mysqlTable('user_agents', {
+  id: varchar('id', { length: 191 }).primaryKey(),
+  userId: varchar('user_id', { length: 191 }).notNull(),
+  blueprintId: varchar('blueprint_id', { length: 191 }),
+  name: varchar('name', { length: 255 }).notNull(),
+  customPersonality: json('custom_personality'), // User customizations
+  customTools: json('custom_tools'), // User-selected tools
+  customWorkflows: json('custom_workflows'), // User-configured workflows
+  knowledgeBase: json('knowledge_base'), // User-uploaded training data
+  isActive: boolean('is_active').notNull().default(true),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow().onUpdateNow(),
+});
+
