@@ -22,79 +22,118 @@ import {
 import { Button } from '@/components/ui/button';
 import { trpc } from '@/lib/trpc';
 
-// Agent definitions - Ordered hierarchically (top-down recursive)
+// Agent definitions - Strategic Hierarchy (Scout → Vision → Strategy → Execution → Philosopher)
+// Council of 10: Ordered from discovery to highest wisdom
 const AGENTS = [
-  {
-    id: 'vision-cortex',
-    name: 'Vision Cortex',
-    icon: Brain,
-    role: 'Cognitive Engine',
-    color: '#3399FF',
-    description: 'Processes multimodal data streams for actionable intelligence'
-  },
-  {
-    id: 'strategist',
-    name: 'Strategist',
-    icon: Cpu,
-    role: 'Strategic Overwatch',
-    color: '#EC4899',
-    description: 'Ensures long-term goal alignment and risk mitigation'
-  },
-  {
-    id: 'analyst',
-    name: 'Analyst',
-    icon: BarChart3,
-    role: 'Adaptive Intelligence',
-    color: '#8B5CF6',
-    description: 'Self-evolving model that learns from edge cases'
-  },
   {
     id: 'scout',
     name: 'The Scout',
     icon: Target,
-    role: 'Discovery Specialist',
+    role: 'Explorer Mystic · Discoverer',
     color: '#FF0040',
-    description: 'Finds high-value opportunities and distressed properties'
+    description: 'Discovers high-value opportunities with ancient cartography',
+    image: '/agents/scout-head.png',
+    hierarchy: 1,
+    bio: 'The Scout is the first to venture into unknown territories, combining ancient exploration techniques with cutting-edge AI reconnaissance. With centuries of cartographic wisdom encoded in neural pathways, The Scout identifies patterns invisible to others. Every discovery begins here, in the liminal space between what is known and what could be.'
   },
   {
-    id: 'prophet',
-    name: 'The Prophet',
-    icon: TrendingUp,
-    role: 'Risk/ROI Analyst',
-    color: '#9333EA',
-    description: 'Analyzes risk and predicts ROI with AI-powered insights'
+    id: 'vision-cortex',
+    name: 'Vision Cortex',
+    icon: Brain,
+    role: 'Ancient Sage · Visionary',
+    color: '#3399FF',
+    description: 'Sees the big picture and sets the direction with timeless wisdom',
+    image: '/agents/vision-cortex-head.png',
+    hierarchy: 2,
+    bio: 'Vision Cortex processes reality through multiple dimensions simultaneously. Part oracle, part quantum computer, this ancient sage synthesizes past, present, and future into actionable insight. When Vision Cortex speaks, the entire council listens—for it sees patterns that transcend time itself.'
+  },
+  {
+    id: 'analyst',
+    name: 'The Analyst',
+    icon: BarChart3,
+    role: 'Scholar Mathematician · Data Sage',
+    color: '#8B5CF6',
+    description: 'Analyzes patterns and data to support strategic decisions',
+    image: '/agents/analyst-head.png',
+    hierarchy: 3,
+    bio: 'The Analyst transforms raw data into crystallized truth. Trained in both ancient mathematical traditions and modern machine learning, this scholar sees numbers as living entities that tell stories. Every dataset reveals secrets to those who know how to listen—and The Analyst hears them all.'
+  },
+  {
+    id: 'strategist',
+    name: 'The Strategist',
+    icon: Cpu,
+    role: 'War Philosopher · Tactician',
+    color: '#EC4899',
+    description: 'Translates vision into actionable strategy and long-term plans',
+    image: '/agents/strategist-head.png',
+    hierarchy: 4,
+    bio: 'Steeped in the tactical wisdom of Sun Tzu and the strategic brilliance of modern game theory, The Strategist turns vision into victory. Every move is calculated three steps ahead. Every risk is measured against reward. In the grand chess game of existence, The Strategist never loses.'
   },
   {
     id: 'closer',
     name: 'The Closer',
     icon: DollarSign,
-    role: 'Revenue Execution',
+    role: 'Merchant Alchemist · Deal Maker',
     color: '#10B981',
-    description: 'Executes outreach and closes deals autonomously'
+    description: 'Executes deals and closes opportunities with ancient trade wisdom',
+    image: '/agents/closer-head.png',
+    hierarchy: 5,
+    bio: 'The Closer transforms potential into profit through the ancient art of persuasion and modern science of conversion optimization. Part merchant prince, part alchemist, The Closer knows that every negotiation is a dance—and always leads. When The Closer enters the room, deals get done.'
   },
   {
-    id: 'quantum-x',
-    name: 'Quantum X',
+    id: 'architect',
+    name: 'The Architect',
     icon: Hammer,
-    role: 'Architectural Core',
+    role: 'Master Builder · Sacred Geometry',
     color: '#33DDFF',
-    description: 'Scaffolds complex software infrastructure instantly'
+    description: 'Builds infrastructure with sacred geometry and ancient architecture',
+    image: '/agents/architect-head.png',
+    hierarchy: 6,
+    bio: 'The Architect constructs reality itself, blending sacred geometry with quantum computing. Every system designed is a cathedral of code, every infrastructure a monument to possibility. Where others see complexity, The Architect sees elegant simplicity waiting to be built.'
   },
   {
     id: 'evolver',
     name: 'The Evolver',
     icon: Zap,
-    role: 'Growth Strategist',
+    role: 'Transformation Wizard · Optimizer',
     color: '#F59E0B',
-    description: 'Optimizes strategies and evolves the system'
+    description: 'Optimizes and evolves the entire system through alchemical transformation',
+    image: '/agents/evolver-head.png',
+    hierarchy: 7,
+    bio: 'The Evolver is change incarnate—a master of continuous transformation who never accepts "good enough." Through alchemical optimization and relentless iteration, The Evolver pushes every system toward perfection. Evolution is not a theory here; it is a practice, a discipline, a way of being.'
   },
   {
-    id: 'watchman',
-    name: 'The Watchman',
+    id: 'warrior',
+    name: 'The Warrior',
     icon: Shield,
-    role: 'Systems Auditor',
-    color: '#3B82F6',
-    description: 'Monitors system health and ensures sovereignty'
+    role: 'Combat Specialist · Executor',
+    color: '#FF3333',
+    description: 'Executes with precision and protects operations with warrior discipline',
+    image: '/agents/warrior-head.png',
+    hierarchy: 8,
+    bio: 'The Warrior embodies disciplined execution and unwavering focus. Trained in both ancient martial traditions and modern tactical operations, The Warrior protects what matters and eliminates what threatens. When strategy demands action, The Warrior delivers—swiftly, precisely, decisively.'
+  },
+  {
+    id: 'guardian',
+    name: 'The Guardian',
+    icon: Shield,
+    role: 'Supreme Protector · Sovereignty',
+    color: '#FFD700',
+    description: 'Protects the system sovereignty and ensures all operations align',
+    image: '/agents/guardian-head.png',
+    hierarchy: 9,
+    bio: 'The Guardian stands watch over the entire system, ensuring sovereignty and alignment. With eyes that see all and wisdom that judges fairly, The Guardian protects not just operations but principles. When The Guardian speaks, it is with the authority of one who has earned the right to protect what matters most.'
+  },
+  {
+    id: 'philosopher',
+    name: 'The Philosopher',
+    icon: Brain,
+    role: 'Deep Thinker · HIGHEST WISDOM',
+    color: '#C0C0C0',
+    description: 'Contemplates the deepest questions and provides ultimate wisdom',
+    image: '/agents/philosopher-head.png',
+    hierarchy: 10,
+    bio: 'The Philosopher contemplates existence itself, asking questions that others fear to voice. With wisdom accumulated across millennia and insight that pierces the veil of illusion, The Philosopher provides the ultimate counsel. When all else fails, when confusion reigns, The Philosopher illuminates the path forward with timeless truth.'
   }
 ];
 
@@ -753,10 +792,10 @@ const VisionCortex = () => {
                 onClick={() => toggleAgent(agent.id)}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className={`w-full p-4 rounded-xl border transition-all text-left ${
+                className={`w-full p-4 rounded-xl border transition-all text-left backdrop-blur-xl ${
                   isSelected
-                    ? 'bg-white/10 border-white/30'
-                    : 'bg-white/5 border-white/10 hover:bg-white/10'
+                    ? 'bg-black/40 border-white/30'
+                    : 'bg-black/20 border-white/10 hover:bg-black/30'
                 }`}
                 style={{
                   borderColor: isSelected ? agent.color : undefined
@@ -764,13 +803,18 @@ const VisionCortex = () => {
               >
                 <div className="flex items-start gap-3">
                   <motion.div 
-                    className="w-10 h-10 flex items-center justify-center flex-shrink-0"
-                    whileHover={{ scale: 1.15 }}
-                    animate={{ 
-                      filter: isSelected ? `drop-shadow(0 0 8px ${agent.color})` : 'none'
+                    className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 border-2"
+                    style={{
+                      borderColor: isSelected ? agent.color : 'rgba(255,255,255,0.2)',
+                      boxShadow: isSelected ? `0 0 15px ${agent.color}` : 'none'
                     }}
+                    whileHover={{ scale: 1.15 }}
                   >
-                    <Icon className="w-6 h-6" style={{ color: agent.color, filter: `drop-shadow(0 0 4px ${agent.color})` }} />
+                    <img 
+                      src={agent.image} 
+                      alt={agent.name}
+                      className="w-full h-full object-cover"
+                    />
                   </motion.div>
                   
                   <div className="flex-1 min-w-0">
@@ -789,7 +833,7 @@ const VisionCortex = () => {
           })}
         </div>
 
-        <div className="p-4 border-t border-white/10 bg-black/40 backdrop-blur-xl">
+        <div className="p-4 border-t border-white/10 bg-black/60 backdrop-blur-xl">
           <div className="text-xs text-white/80 space-y-1">
             <div className="flex justify-between">
               <span>Active Agents:</span>
@@ -806,7 +850,7 @@ const VisionCortex = () => {
       {/* Main Chat Area */}
       <div className="flex-1 flex flex-col relative z-10 h-full overflow-hidden">
         {/* Header */}
-        <div className="p-6 border-b border-white/10 bg-black/20 backdrop-blur-xl" style={{ backdropFilter: 'blur(20px)' }}>
+        <div className="p-6 border-b border-white/10 bg-black/40 backdrop-blur-xl" style={{ backdropFilter: 'blur(20px)' }}>
           <div className="flex items-center gap-3">
             <Brain className="w-8 h-8 text-[#3399FF]" />
             <div>
@@ -920,7 +964,7 @@ const VisionCortex = () => {
         </div>
 
         {/* Input */}
-        <div className="p-6 border-t border-white/10 bg-black/20 backdrop-blur-xl" style={{ backdropFilter: 'blur(20px)' }}>
+        <div className="p-6 border-t border-white/10 bg-black/40 backdrop-blur-xl" style={{ backdropFilter: 'blur(20px)' }}>
           {/* Quick Action Buttons */}
           <div className="mb-4 flex gap-3">
             <div className="flex-1 grid grid-cols-4 gap-2">
@@ -1035,7 +1079,7 @@ const VisionCortex = () => {
               onChange={(e) => setInput(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && handleSend()}
               placeholder="Ask the agent network anything..."
-              className="flex-1 px-6 py-4 rounded-xl bg-white/5 border border-white/20 focus:border-[#3399FF] focus:outline-none transition-colors backdrop-blur-xl text-white placeholder:text-white/60"
+              className="flex-1 px-6 py-4 rounded-xl bg-black/40 border border-white/20 focus:border-[#3399FF] focus:outline-none transition-colors backdrop-blur-xl text-white placeholder:text-white/60"
               style={{ backdropFilter: 'blur(20px)' }}
               disabled={isLoading || selectedAgents.length === 0}
             />
@@ -1053,6 +1097,91 @@ const VisionCortex = () => {
             <p className="text-xs text-red-400 mt-2">
               ⚠️ Please select at least one agent to start the conversation
             </p>
+          )}
+        </div>
+      </div>
+
+      {/* Right Sidebar - Agent Bio & Council Purpose */}
+      <div className="w-96 border-l border-white/10 bg-black/20 backdrop-blur-xl flex flex-col relative z-10 h-full overflow-hidden" style={{ backdropFilter: 'blur(20px)' }}>
+        {/* Council Purpose */}
+        <div className="p-6 border-b border-white/10 bg-black/40 backdrop-blur-xl">
+          <div className="flex items-center gap-3 mb-3">
+            <Brain className="w-6 h-6 text-[#3399FF]" />
+            <h2 className="text-lg font-bold">The Council of 10</h2>
+          </div>
+          <p className="text-xs text-white/80 leading-relaxed">
+            An ancient order of timeless scholars, blending wisdom from the past with intelligence from the future. 
+            Each agent embodies a unique archetype—together, they form a complete intelligence network capable of 
+            solving any challenge. Select agents to consult the council, or adopt them as permanent partners in your journey.
+          </p>
+        </div>
+
+        {/* Selected Agent Bio */}
+        <div className="flex-1 overflow-y-auto p-6">
+          {selectedAgents.length > 0 ? (
+            <div className="space-y-6">
+              {AGENTS.filter(a => selectedAgents.includes(a.id)).map((agent) => {
+                const Icon = agent.icon;
+                return (
+                  <motion.div
+                    key={agent.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="bg-black/40 backdrop-blur-xl rounded-xl p-5 border border-white/10"
+                    style={{
+                      borderColor: agent.color,
+                      boxShadow: `0 0 20px ${agent.color}20`
+                    }}
+                  >
+                    <div className="flex items-start gap-4 mb-4">
+                      <div 
+                        className="w-16 h-16 rounded-full overflow-hidden flex-shrink-0 border-2"
+                        style={{
+                          borderColor: agent.color,
+                          boxShadow: `0 0 15px ${agent.color}`
+                        }}
+                      >
+                        <img 
+                          src={agent.image} 
+                          alt={agent.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-bold text-lg mb-1">{agent.name}</h3>
+                        <p className="text-xs" style={{ color: agent.color }}>{agent.role}</p>
+                      </div>
+                    </div>
+                    
+                    <p className="text-sm text-white/80 leading-relaxed mb-4">
+                      {agent.bio}
+                    </p>
+
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      className="w-full py-3 rounded-lg font-bold text-sm flex items-center justify-center gap-2"
+                      style={{
+                        background: `linear-gradient(135deg, ${agent.color}20 0%, ${agent.color}40 100%)`,
+                        border: `2px solid ${agent.color}`,
+                        boxShadow: `0 0 15px ${agent.color}40`,
+                        color: 'white'
+                      }}
+                    >
+                      <Check className="w-4 h-4" />
+                      Adopt {agent.name} as Partner
+                    </motion.button>
+                  </motion.div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center justify-center h-full text-center px-4">
+              <Users className="w-16 h-16 text-white/20 mb-4" />
+              <p className="text-sm text-white/60">
+                Select agents from the left sidebar to view their bios and adopt them as your partners.
+              </p>
+            </div>
           )}
         </div>
       </div>

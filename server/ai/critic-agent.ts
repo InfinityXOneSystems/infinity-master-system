@@ -34,7 +34,7 @@ interface FailureAnalysis {
 /**
  * Main function: Analyze failures and take corrective action
  */
-export async function analyzeFail ure(leadId: string, error: any): Promise<FailureAnalysis> {
+export async function analyzeFailure(leadId: string, error: any): Promise<FailureAnalysis> {
   console.log(`🔍 Analyzing failure for lead ${leadId}`);
   
   // Get lead data
@@ -81,7 +81,7 @@ export async function analyzeFail ure(leadId: string, error: any): Promise<Failu
   }
   
   // Execute corrective actions
-  await executeCorrective Actions(lead, analysis);
+  await executeCorrectiveActions(lead, analysis);
   
   // Log in BigQuery
   await logFailureAnalysis(leadId, analysis);
@@ -113,7 +113,7 @@ function classifyFailure(error: any): FailureAnalysis['failureType'] {
 /**
  * Execute corrective actions
  */
-async function executeCorrective Actions(lead: any, analysis: FailureAnalysis): Promise<void> {
+async function executeCorrectiveActions(lead: any, analysis: FailureAnalysis): Promise<void> {
   console.log(`🔧 Executing corrective actions for ${lead.leadId}`);
   
   // If skiptracing required, attempt to find alternative contact info

@@ -26,12 +26,11 @@ const HomePage = () => {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  const handleRequestAccess = (e) => {
+  const handleRequestAccess = (e: React.FormEvent) => {
     e.preventDefault();
     toast({
       title: "Access Requested",
       description: "Your node request has been queued. We will contact you shortly.",
-      duration: 5000,
     });
   };
 
@@ -228,7 +227,7 @@ const HomePage = () => {
                   }}
                   transition={{ delay: i * 0.1, duration: 0.3 }}
                   className="glass-panel p-6 md:p-8 rounded-2xl transition-all duration-300 group shadow-lg cursor-pointer h-full flex flex-col"
-                  style={{ '--card-color': feature.color }}
+                  style={{ ['--card-color' as any]: feature.color }}
                   onClick={() => {
                      if (feature.title.includes("Vision")) setLocation('/vision-cortex');
                      if (feature.title.includes("Quantum")) setLocation('/quantum-x-builder');
