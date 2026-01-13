@@ -1,0 +1,93 @@
+name: Deploy Distressed Property Crawler
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'server/workers/distressed-property-crawler.ts'
+      - 'infrastructure/docker/Dockerfile.crawler'
+      - '.github/workflows/deploy-crawler.yml'
+  schedule:
+    - cron: '0 5 * * *'  # Daily at 5 AM EST
+  workflow_dispatch:
+
+jobs:
+  deploy-crawler:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Authenticate to Google Cloud
+      uses: 'google-github-actions/auth@v2'
+      with:
+        credentials_json: '${{ secrets.GCP_SA_KEY }}'
+
+    - name: Set up Cloud SDK
+      uses: 'google-github-actions/setup-gcloud@v2'
+
+    - name: Configure Docker for GCR
+      run: |
+        gcloud auth configure-docker
+
+    - name: Build Crawler Docker Image
+      run: |
+        docker build -f infrastructure/docker/Dockerfile.crawler \
+          -t gcr.io/infinity-x-one-systems/distressed-property-crawler:latest \
+          -t gcr.io/infinity-x-one-systems/distressed-property-crawler:${{ github.sha }} \
+          .
+
+    - name: Push Docker Image to GCR
+      run: |
+        docker push gcr.io/infinity-x-one-systems/distressed-property-crawler:latest
+        docker push gcr.io/infinity-x-one-systems/distressed-property-crawler:${{ github.sha }}
+
+    - name: Deploy to Cloud Run
+      run: |
+        gcloud run deploy distressed-property-crawler \
+          --image=gcr.io/infinity-x-one-systems/distressed-property-crawler:latest \
+          --region=us-east1 \
+          --platform=managed \
+          --allow-unauthenticated \
+          --memory=4Gi \
+          --cpu=2 \
+          --timeout=3600 \
+          --max-instances=10 \
+          --set-env-vars="GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}" \
+          --set-env-vars="DATABASE_URL=${{ secrets.DATABASE_URL }}" \
+          --set-env-vars="GCP_PROJECT_ID=infinity-x-one-systems"
+
+    - name: Setup Cloud Scheduler
+      run: |
+        gcloud scheduler jobs create http distressed-property-crawler-daily \
+          --location=us-east1 \
+          --schedule="0 5 * * *" \
+          --time-zone="America/New_York" \
+          --uri="https://distressed-property-crawler-$(gcloud config get-value project).run.app/trigger" \
+          --http-method=POST \
+          --oidc-service-account-email=infinity-x-one-systems@appspot.gserviceaccount.com \
+          --max-retry-attempts=3 \
+          --max-retry-duration=1h || echo "Scheduler job already exists"
+
+    - name: Create BigQuery Dataset for Leads
+      run: |
+        bq mk --dataset \
+          --location=us-east1 \
+          --description="Distressed property leads data warehouse" \
+          infinity-x-one-systems:distressed_property_leads || echo "Dataset exists"
+
+    - name: Create BigQuery Table
+      run: |
+        bq mk --table \
+          infinity-x-one-systems:distressed_property_leads.leads \
+          address:STRING,city:STRING,state:STRING,zip:STRING,county:STRING,ownerName:STRING,ownerPhone:STRING,ownerEmail:STRING,propertyType:STRING,estimatedValue:FLOAT,distressScore:FLOAT,distressReasons:STRING,equity:FLOAT,motivation:STRING,source:STRING,createdAt:TIMESTAMP || echo "Table exists"
+
+    - name: Deploy Success Notification
+      run: |
+        echo "✅ Distressed Property Crawler deployed successfully"
+        echo "Service URL: https://distressed-property-crawler-infinity-x-one-systems.run.app"
+        echo "Scheduler: Daily at 5 AM EST"
