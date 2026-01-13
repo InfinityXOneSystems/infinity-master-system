@@ -76,11 +76,11 @@ export default function Voice() {
           className="text-center mb-12"
         >
           <h1 className="text-5xl md:text-7xl font-bold mb-6 font-orbitron">
-            <span className="text-white">AI</span>{' '}
-            <span className="text-[#39FF14] drop-shadow-[0_0_20px_rgba(57,255,20,0.6)]">VOICE</span>
+            <span className="text-white">ECHO</span>{' '}
+            <span className="text-[#39FF14] drop-shadow-[0_0_20px_rgba(57,255,20,0.6)]">AI VOICE</span>
           </h1>
           <p className="text-white/60 text-lg max-w-2xl mx-auto">
-            Speech-to-text, text-to-speech, and AI-powered voice calling
+            Meet Echo - Your AI assistant orchestrator with speech-to-text, text-to-speech, and intelligent voice calling
           </p>
         </motion.div>
 
