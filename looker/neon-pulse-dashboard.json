@@ -1,0 +1,247 @@
+{
+  "dashboardName": "Infinity X Intelligence Platform",
+  "theme": "neon-pulse-dark",
+  "dataSource": {
+    "type": "bigquery",
+    "projectId": "infinity-x-one-systems",
+    "dataset": "distressed_leads",
+    "tables": ["raw_leads", "lead_analytics", "portfolio_metrics"]
+  },
+  "layout": {
+    "type": "grid",
+    "columns": 12,
+    "rows": "auto",
+    "spacing": 16,
+    "backgroundColor": "#000000"
+  },
+  "components": [
+    {
+      "id": "kpi-header",
+      "type": "kpi-ticker",
+      "position": { "x": 0, "y": 0, "w": 12, "h": 1 },
+      "title": "Portfolio Equity Under Control",
+      "metrics": [
+        {
+          "label": "Total Equity",
+          "query": "SELECT SUM(equityEstimate) as value FROM `infinity-x-one-systems.distressed_leads.raw_leads` WHERE confidenceScore >= 60",
+          "format": "$#,##0",
+          "color": "#39FF14",
+          "animation": "pulse"
+        },
+        {
+          "label": "Hot Leads",
+          "query": "SELECT COUNT(*) as value FROM `infinity-x-one-systems.distressed_leads.raw_leads` WHERE confidenceScore >= 80 AND status != 'closed'",
+          "format": "#,##0",
+          "color": "#FF3366",
+          "animation": "glow"
+        },
+        {
+          "label": "Conversion Rate",
+          "query": "SELECT ROUND(COUNT(CASE WHEN status = 'closed' THEN 1 END) * 100.0 / NULLIF(COUNT(*), 0), 1) as value FROM `infinity-x-one-systems.distressed_leads.raw_leads` WHERE confidenceScore >= 60",
+          "format": "#0.0%",
+          "color": "#00E5FF",
+          "animation": "slide"
+        },
+        {
+          "label": "Avg Deal Size",
+          "query": "SELECT AVG(equityEstimate) as value FROM `infinity-x-one-systems.distressed_leads.raw_leads` WHERE status = 'closed'",
+          "format": "$#,##0",
+          "color": "#39FF14",
+          "animation": "pulse"
+        }
+      ],
+      "style": {
+        "fontSize": "2.5rem",
+        "fontWeight": "700",
+        "textShadow": "0 0 20px currentColor",
+        "animation": "ticker-scroll 30s linear infinite"
+      }
+    },
+    {
+      "id": "spatial-intelligence-map",
+      "type": "geo-heatmap",
+      "position": { "x": 0, "y": 1, "w": 8, "h": 6 },
+      "title": "Spatial Intelligence: Distressed Property Clusters",
+      "query": "SELECT city, state, COUNT(*) as lead_count, AVG(equityEstimate) as avg_equity, AVG(confidenceScore) as avg_confidence FROM `infinity-x-one-systems.distressed_leads.raw_leads` WHERE confidenceScore >= 60 GROUP BY city, state",
+      "mapType": "heatmap",
+      "center": { "lat": 28.5383, "lng": -81.3792 },
+      "zoom": 10,
+      "heatmapConfig": {
+        "radius": 30,
+        "opacity": 0.8,
+        "gradient": {
+          "0.0": "#000000",
+          "0.2": "#001F3F",
+          "0.4": "#0074D9",
+          "0.6": "#00E5FF",
+          "0.8": "#39FF14",
+          "1.0": "#FFFFFF"
+        }
+      },
+      "markers": {
+        "type": "circle",
+        "sizeField": "avg_equity",
+        "colorField": "avg_confidence",
+        "minSize": 10,
+        "maxSize": 50,
+        "strokeColor": "#00E5FF",
+        "strokeWidth": 2,
+        "glowEffect": true
+      },
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "2px solid #00E5FF",
+        "borderRadius": "12px",
+        "boxShadow": "0 0 30px rgba(0, 229, 255, 0.3)"
+      }
+    },
+    {
+      "id": "ai-voice-feed",
+      "type": "activity-log",
+      "position": { "x": 8, "y": 1, "w": 4, "h": 6 },
+      "title": "AI Voice Feed: Live Activity",
+      "query": "SELECT TIMESTAMP_TRUNC(lastContactAt, MINUTE) as timestamp, address, CONCAT('🤖 ', CASE WHEN JSON_EXTRACT_SCALAR(actionsTaken, '$.smsSent') = 'true' THEN 'SMS sent' WHEN JSON_EXTRACT_SCALAR(actionsTaken, '$.emailSent') = 'true' THEN 'Email sent' ELSE 'Analyzed' END, ' - ', CAST(confidenceScore AS STRING), '% confidence') as activity FROM `infinity-x-one-systems.distressed_leads.raw_leads` WHERE lastContactAt IS NOT NULL ORDER BY lastContactAt DESC LIMIT 50",
+      "refreshInterval": 10000,
+      "maxItems": 50,
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "2px solid #39FF14",
+        "borderRadius": "12px",
+        "boxShadow": "0 0 30px rgba(57, 255, 20, 0.3)",
+        "fontFamily": "'Courier New', monospace",
+        "fontSize": "0.9rem"
+      },
+      "itemStyle": {
+        "padding": "12px",
+        "borderBottom": "1px solid rgba(0, 229, 255, 0.2)",
+        "animation": "slide-in 0.5s ease-out"
+      },
+      "timestampFormat": "HH:mm:ss",
+      "timestampColor": "#00E5FF",
+      "activityColor": "#FFFFFF",
+      "highlightKeywords": {
+        "SMS": "#39FF14",
+        "Email": "#00E5FF",
+        "Hot": "#FF3366",
+        "Closed": "#39FF14"
+      }
+    },
+    {
+      "id": "confidence-distribution",
+      "type": "bar-chart",
+      "position": { "x": 0, "y": 7, "w": 6, "h": 4 },
+      "title": "Lead Confidence Distribution",
+      "query": "SELECT CASE WHEN confidenceScore >= 80 THEN '🔥 Hot (80-100%)' WHEN confidenceScore >= 60 THEN '⚠️ Warm (60-79%)' WHEN confidenceScore >= 40 THEN '📋 Cold (40-59%)' ELSE '❌ Skip (0-39%)' END as category, COUNT(*) as count FROM `infinity-x-one-systems.distressed_leads.raw_leads` GROUP BY category ORDER BY MIN(confidenceScore) DESC",
+      "xAxis": "category",
+      "yAxis": "count",
+      "colors": ["#FF3366", "#FFB366", "#00E5FF", "#666666"],
+      "barStyle": {
+        "borderRadius": "8px 8px 0 0",
+        "glowEffect": true,
+        "glowColor": "currentColor",
+        "glowIntensity": 20
+      },
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "2px solid #00E5FF",
+        "borderRadius": "12px",
+        "boxShadow": "0 0 30px rgba(0, 229, 255, 0.3)"
+      },
+      "gridLines": {
+        "color": "rgba(0, 229, 255, 0.1)",
+        "width": 1
+      },
+      "labels": {
+        "color": "#FFFFFF",
+        "fontSize": "1rem",
+        "fontWeight": "600"
+      }
+    },
+    {
+      "id": "equity-timeline",
+      "type": "line-chart",
+      "position": { "x": 6, "y": 7, "w": 6, "h": 4 },
+      "title": "Equity Pipeline: 30-Day Trend",
+      "query": "SELECT DATE(receivedAt) as date, SUM(equityEstimate) as total_equity, COUNT(*) as lead_count FROM `infinity-x-one-systems.distressed_leads.raw_leads` WHERE DATE(receivedAt) >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY) GROUP BY date ORDER BY date",
+      "xAxis": "date",
+      "yAxes": [
+        {
+          "field": "total_equity",
+          "label": "Total Equity",
+          "color": "#39FF14",
+          "lineWidth": 3,
+          "fillOpacity": 0.2,
+          "glowEffect": true
+        },
+        {
+          "field": "lead_count",
+          "label": "Lead Count",
+          "color": "#00E5FF",
+          "lineWidth": 2,
+          "yAxisPosition": "right"
+        }
+      ],
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "2px solid #39FF14",
+        "borderRadius": "12px",
+        "boxShadow": "0 0 30px rgba(57, 255, 20, 0.3)"
+      },
+      "gridLines": {
+        "color": "rgba(0, 229, 255, 0.1)",
+        "width": 1
+      },
+      "legend": {
+        "position": "top",
+        "color": "#FFFFFF",
+        "fontSize": "0.9rem"
+      }
+    },
+    {
+      "id": "top-opportunities",
+      "type": "data-table",
+      "position": { "x": 0, "y": 11, "w": 12, "h": 5 },
+      "title": "Top Opportunities: High-Value Leads",
+      "query": "SELECT address, city, state, equityEstimate, confidenceScore, motivation, timeline, status, DATE(receivedAt) as received FROM `infinity-x-one-systems.distressed_leads.raw_leads` WHERE confidenceScore >= 70 ORDER BY equityEstimate DESC LIMIT 20",
+      "columns": [
+        { "field": "address", "label": "Property", "width": "20%", "color": "#FFFFFF" },
+        { "field": "city", "label": "City", "width": "10%", "color": "#FFFFFF" },
+        { "field": "state", "label": "State", "width": "5%", "color": "#FFFFFF" },
+        { "field": "equityEstimate", "label": "Equity", "width": "12%", "format": "$#,##0", "color": "#39FF14", "fontWeight": "700" },
+        { "field": "confidenceScore", "label": "Score", "width": "8%", "format": "#0%", "color": "#00E5FF", "fontWeight": "700" },
+        { "field": "motivation", "label": "Motivation", "width": "12%", "color": "#FFB366" },
+        { "field": "timeline", "label": "Timeline", "width": "10%", "color": "#FFFFFF" },
+        { "field": "status", "label": "Status", "width": "10%", "color": "#39FF14" },
+        { "field": "received", "label": "Received", "width": "13%", "format": "MMM DD, YYYY", "color": "#FFFFFF" }
+      ],
+      "rowStyle": {
+        "backgroundColor": "rgba(0, 229, 255, 0.05)",
+        "borderBottom": "1px solid rgba(0, 229, 255, 0.2)",
+        "padding": "12px",
+        "transition": "all 0.3s ease"
+      },
+      "rowHoverStyle": {
+        "backgroundColor": "rgba(0, 229, 255, 0.15)",
+        "boxShadow": "0 0 15px rgba(0, 229, 255, 0.3)",
+        "transform": "scale(1.01)"
+      },
+      "headerStyle": {
+        "backgroundColor": "rgba(0, 229, 255, 0.1)",
+        "color": "#00E5FF",
+        "fontWeight": "700",
+        "fontSize": "0.95rem",
+        "textTransform": "uppercase",
+        "letterSpacing": "1px",
+        "padding": "16px 12px",
+        "borderBottom": "2px solid #00E5FF"
+      },
+      "style": {
+        "backgroundColor": "#000000",
+        "border": "2px solid #00E5FF",
+        "borderRadius": "12px",
+        "boxShadow": "0 0 30px rgba(0, 229, 255, 0.3)"
+      }
+    }
+  ],
+  "customCSS": "/* Neon Pulse Theme - Electric Fintech Aesthetic */\n\n:root {\n  --neon-blue: #00E5FF;\n  --neon-green: #39FF14;\n  --neon-red: #FF3366;\n  --neon-orange: #FFB366;\n  --true-black: #000000;\n  --dark-gray: #1a1a1a;\n}\n\n* {\n  font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;\n}\n\nbody {\n  background-color: var(--true-black);\n  color: #FFFFFF;\n  margin: 0;\n  padding: 0;\n  overflow-x: hidden;\n}\n\n/* Animated Background Grid */\nbody::before {\n  content: '';\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 100%;\n  background-image: \n    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),\n    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);\n  background-size: 50px 50px;\n  z-index: -1;\n  animation: grid-pulse 4s ease-in-out infinite;\n}\n\n@keyframes grid-pulse {\n  0%, 100% { opacity: 0.3; }\n  50% { opacity: 0.6; }\n}\n\n/* Glow Effects */\n.glow-blue {\n  box-shadow: 0 0 20px rgba(0, 229, 255, 0.6), 0 0 40px rgba(0, 229, 255, 0.4);\n}\n\n.glow-green {\n  box-shadow: 0 0 20px rgba(57, 255, 20, 0.6), 0 0 40px rgba(57, 255, 20, 0.4);\n}\n\n.glow-red {\n  box-shadow: 0 0 20px rgba(255, 51, 102, 0.6), 0 0 40px rgba(255, 51, 102, 0.4);\n}\n\n/* Ticker Animation */\n@keyframes ticker-scroll {\n  0% { transform: translateX(0); }\n  100% { transform: translateX(-50%); }\n}\n\n/* Slide In Animation */\n@keyframes slide-in {\n  from {\n    opacity: 0;\n    transform: translateX(-20px);\n  }\n  to {\n    opacity: 1;\n    transform: translateX(0);\n  }\n}\n\n/* Pulse Animation */\n@keyframes pulse {\n  0%, 100% {\n    opacity: 1;\n    text-shadow: 0 0 20px currentColor;\n  }\n  50% {\n    opacity: 0.8;\n    text-shadow: 0 0 40px currentColor, 0 0 60px currentColor;\n  }\n}\n\n/* Component Titles */\n.component-title {\n  color: var(--neon-blue);\n  font-size: 1.2rem;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 2px;\n  margin-bottom: 16px;\n  text-shadow: 0 0 15px var(--neon-blue);\n}\n\n/* Scrollbar Styling */\n::-webkit-scrollbar {\n  width: 8px;\n  height: 8px;\n}\n\n::-webkit-scrollbar-track {\n  background: var(--true-black);\n}\n\n::-webkit-scrollbar-thumb {\n  background: var(--neon-blue);\n  border-radius: 4px;\n  box-shadow: 0 0 10px var(--neon-blue);\n}\n\n::-webkit-scrollbar-thumb:hover {\n  background: var(--neon-green);\n  box-shadow: 0 0 15px var(--neon-green);\n}\n\n/* Responsive Design */\n@media (max-width: 1024px) {\n  .component-title {\n    font-size: 1rem;\n  }\n}\n\n@media (max-width: 768px) {\n  body::before {\n    background-size: 30px 30px;\n  }\n}"
+}
