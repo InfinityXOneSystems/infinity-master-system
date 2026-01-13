@@ -5,6 +5,7 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "@/pages/Home";
+import Auth from "@/pages/Auth";
 import Onboarding from "@/pages/Onboarding";
 import AgentBuilder from "@/pages/AgentBuilder";
 import Predict from "@/pages/Predict";
@@ -36,6 +37,7 @@ function Router() {
     <Layout>
       <Switch>
       <Route path="/" component={Home} />
+      <Route path="/auth" component={Auth} />
       <Route path="/onboarding" component={Onboarding} />
       <Route path="/agent-builder" component={AgentBuilder} />
       <Route path="/predict" component={Predict} />
