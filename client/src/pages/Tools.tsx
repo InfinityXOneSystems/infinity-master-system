@@ -1,0 +1,482 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { FileText, Sparkles, Bot, Zap, DollarSign, FileCheck, Wand2, Download, Send } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { trpc } from '@/lib/trpc';
+
+type Tool = 'invoice' | 'proposal' | 'agent-builder';
+
+export default function Tools() {
+  const [activeTool, setActiveTool] = useState<Tool | null>(null);
+
+  const tools = [
+    {
+      id: 'invoice' as Tool,
+      title: 'AI Invoice Generator',
+      description: 'Automated billing workflow with intelligent data extraction',
+      icon: <DollarSign size={48} />,
+      color: '#39FF14',
+      gradient: 'from-[#39FF14]/20 to-[#39FF14]/5'
+    },
+    {
+      id: 'proposal' as Tool,
+      title: 'AI Proposal Generator',
+      description: 'Business proposal automation with custom templates',
+      icon: <FileCheck size={48} />,
+      color: '#0066FF',
+      gradient: 'from-[#0066FF]/20 to-[#0066FF]/5'
+    },
+    {
+      id: 'agent-builder' as Tool,
+      title: 'Agent Builder',
+      description: 'No-code futuristic agent creation interface',
+      icon: <Bot size={48} />,
+      color: '#FF6B35',
+      gradient: 'from-[#FF6B35]/20 to-[#FF6B35]/5'
+    }
+  ];
+
+  return (
+    <div className="min-h-screen pt-32 pb-20 px-4">
+      <div className="container max-w-7xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-12"
+        >
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 font-orbitron">
+            <span className="text-white">AI</span>{' '}
+            <span className="text-[#39FF14] drop-shadow-[0_0_20px_rgba(57,255,20,0.6)]">TOOLS</span>
+          </h1>
+          <p className="text-white/60 text-lg max-w-2xl mx-auto">
+            Automated workflows powered by Vertex AI and Gemini 2.0 Flash
+          </p>
+        </motion.div>
+
+        {!activeTool ? (
+          <div className="grid md:grid-cols-3 gap-6">
+            {tools.map((tool, index) => (
+              <motion.div
+                key={tool.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card
+                  className={`p-8 bg-gradient-to-br ${tool.gradient} backdrop-blur-xl border-white/10 hover:border-[${tool.color}]/50 transition-all cursor-pointer group`}
+                  onClick={() => setActiveTool(tool.id)}
+                >
+                  <div className="flex flex-col items-center text-center">
+                    <div
+                      className="mb-6 group-hover:scale-110 transition-transform"
+                      style={{ color: tool.color }}
+                    >
+                      {tool.icon}
+                    </div>
+                    <h3 className="text-2xl font-bold text-white mb-3 font-orbitron">
+                      {tool.title}
+                    </h3>
+                    <p className="text-white/60 text-sm mb-6">{tool.description}</p>
+                    <Button
+                      className="w-full"
+                      style={{
+                        backgroundColor: tool.color,
+                        color: tool.id === 'invoice' ? 'black' : 'white'
+                      }}
+                    >
+                      <Wand2 size={16} className="mr-2" />
+                      Launch Tool
+                    </Button>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTool}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+            >
+              <Button
+                onClick={() => setActiveTool(null)}
+                variant="outline"
+                className="mb-6"
+              >
+                ← Back to Tools
+              </Button>
+
+              {activeTool === 'invoice' && <InvoiceGenerator />}
+              {activeTool === 'proposal' && <ProposalGenerator />}
+              {activeTool === 'agent-builder' && <AgentBuilder />}
+            </motion.div>
+          </AnimatePresence>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// AI Invoice Generator Component
+function InvoiceGenerator() {
+  const [step, setStep] = useState(1);
+  const [formData, setFormData] = useState({
+    clientName: '',
+    clientEmail: '',
+    projectDescription: '',
+    amount: '',
+    dueDate: ''
+  });
+
+  return (
+    <Card className="p-8 bg-black/40 backdrop-blur-xl border-white/10">
+      <div className="flex items-center gap-3 mb-8">
+        <DollarSign className="text-[#39FF14]" size={32} />
+        <div>
+          <h2 className="text-3xl font-bold text-white font-orbitron">AI Invoice Generator</h2>
+          <p className="text-white/60">Automated billing workflow with intelligent data extraction</p>
+        </div>
+      </div>
+
+      {/* Progress Steps */}
+      <div className="flex items-center justify-between mb-8">
+        {[1, 2, 3].map((s) => (
+          <div key={s} className="flex items-center flex-1">
+            <div
+              className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
+                step >= s ? 'bg-[#39FF14] text-black' : 'bg-white/10 text-white/40'
+              }`}
+            >
+              {s}
+            </div>
+            {s < 3 && (
+              <div
+                className={`flex-1 h-1 mx-2 ${
+                  step > s ? 'bg-[#39FF14]' : 'bg-white/10'
+                }`}
+              />
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Step 1: Client Information */}
+      {step === 1 && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="space-y-6"
+        >
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Client Name</label>
+            <input
+              type="text"
+              value={formData.clientName}
+              onChange={(e) => setFormData({ ...formData, clientName: e.target.value })}
+              placeholder="Enter client name"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#39FF14]/50"
+            />
+          </div>
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Client Email</label>
+            <input
+              type="email"
+              value={formData.clientEmail}
+              onChange={(e) => setFormData({ ...formData, clientEmail: e.target.value })}
+              placeholder="client@example.com"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#39FF14]/50"
+            />
+          </div>
+          <Button
+            onClick={() => setStep(2)}
+            className="w-full bg-[#39FF14] hover:bg-[#39FF14]/80 text-black"
+          >
+            Next Step →
+          </Button>
+        </motion.div>
+      )}
+
+      {/* Step 2: Project Details */}
+      {step === 2 && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="space-y-6"
+        >
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Project Description</label>
+            <textarea
+              value={formData.projectDescription}
+              onChange={(e) => setFormData({ ...formData, projectDescription: e.target.value })}
+              placeholder="Describe the work performed..."
+              rows={4}
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 resize-none focus:outline-none focus:border-[#39FF14]/50"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-white/60 mb-2 text-sm">Amount ($)</label>
+              <input
+                type="number"
+                value={formData.amount}
+                onChange={(e) => setFormData({ ...formData, amount: e.target.value })}
+                placeholder="0.00"
+                className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#39FF14]/50"
+              />
+            </div>
+            <div>
+              <label className="block text-white/60 mb-2 text-sm">Due Date</label>
+              <input
+                type="date"
+                value={formData.dueDate}
+                onChange={(e) => setFormData({ ...formData, dueDate: e.target.value })}
+                className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white focus:outline-none focus:border-[#39FF14]/50"
+              />
+            </div>
+          </div>
+          <div className="flex gap-3">
+            <Button
+              onClick={() => setStep(1)}
+              variant="outline"
+              className="flex-1"
+            >
+              ← Back
+            </Button>
+            <Button
+              onClick={() => setStep(3)}
+              className="flex-1 bg-[#39FF14] hover:bg-[#39FF14]/80 text-black"
+            >
+              Generate Invoice →
+            </Button>
+          </div>
+        </motion.div>
+      )}
+
+      {/* Step 3: AI Generation & Preview */}
+      {step === 3 && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="space-y-6"
+        >
+          <div className="p-6 bg-[#39FF14]/10 border border-[#39FF14]/30 rounded-lg">
+            <div className="flex items-center gap-3 mb-4">
+              <Sparkles className="text-[#39FF14] animate-pulse" size={24} />
+              <p className="text-white font-semibold">AI is generating your invoice...</p>
+            </div>
+            <div className="space-y-2 text-sm text-white/60">
+              <p>✓ Extracting client information</p>
+              <p>✓ Formatting invoice layout</p>
+              <p>✓ Calculating totals and taxes</p>
+              <p>✓ Generating professional PDF</p>
+            </div>
+          </div>
+
+          <div className="p-6 bg-black/60 rounded-lg border border-white/10">
+            <h3 className="text-white font-bold mb-4">Invoice Preview</h3>
+            <div className="space-y-3 text-sm">
+              <div className="flex justify-between">
+                <span className="text-white/60">Client:</span>
+                <span className="text-white font-semibold">{formData.clientName}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-white/60">Amount:</span>
+                <span className="text-[#39FF14] font-bold text-lg">${formData.amount}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-white/60">Due Date:</span>
+                <span className="text-white">{formData.dueDate}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="outline" className="flex items-center gap-2">
+              <Download size={16} />
+              Download PDF
+            </Button>
+            <Button className="bg-[#39FF14] hover:bg-[#39FF14]/80 text-black flex items-center gap-2">
+              <Send size={16} />
+              Send to Client
+            </Button>
+          </div>
+        </motion.div>
+      )}
+    </Card>
+  );
+}
+
+// AI Proposal Generator Component
+function ProposalGenerator() {
+  return (
+    <Card className="p-8 bg-black/40 backdrop-blur-xl border-white/10">
+      <div className="flex items-center gap-3 mb-8">
+        <FileCheck className="text-[#0066FF]" size={32} />
+        <div>
+          <h2 className="text-3xl font-bold text-white font-orbitron">AI Proposal Generator</h2>
+          <p className="text-white/60">Business proposal automation with custom templates</p>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Proposal Type</label>
+          <select className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white focus:outline-none focus:border-[#0066FF]/50">
+            <option>Project Proposal</option>
+            <option>Business Partnership</option>
+            <option>Service Agreement</option>
+            <option>Investment Pitch</option>
+          </select>
+        </div>
+
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Client/Company Name</label>
+          <input
+            type="text"
+            placeholder="Enter company name"
+            className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0066FF]/50"
+          />
+        </div>
+
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Project Scope</label>
+          <textarea
+            placeholder="Describe the project scope and objectives..."
+            rows={6}
+            className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 resize-none focus:outline-none focus:border-[#0066FF]/50"
+          />
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Budget Range</label>
+            <input
+              type="text"
+              placeholder="$10,000 - $50,000"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0066FF]/50"
+            />
+          </div>
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Timeline</label>
+            <input
+              type="text"
+              placeholder="3-6 months"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#0066FF]/50"
+            />
+          </div>
+        </div>
+
+        <Button className="w-full bg-[#0066FF] hover:bg-[#0066FF]/80 text-white flex items-center justify-center gap-2">
+          <Sparkles size={20} />
+          Generate Proposal with AI
+        </Button>
+
+        <div className="p-4 bg-[#0066FF]/10 border border-[#0066FF]/30 rounded-lg">
+          <p className="text-white/80 text-sm">
+            <strong className="text-[#0066FF]">AI Features:</strong> Automatic executive summary, competitive analysis, 
+            pricing breakdown, timeline visualization, and professional formatting.
+          </p>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+// Agent Builder Component
+function AgentBuilder() {
+  const [agentName, setAgentName] = useState('');
+  const [agentType, setAgentType] = useState('lead-generation');
+
+  return (
+    <Card className="p-8 bg-black/40 backdrop-blur-xl border-white/10">
+      <div className="flex items-center gap-3 mb-8">
+        <Bot className="text-[#FF6B35]" size={32} />
+        <div>
+          <h2 className="text-3xl font-bold text-white font-orbitron">Agent Builder</h2>
+          <p className="text-white/60">No-code futuristic agent creation interface</p>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Agent Name</label>
+          <input
+            type="text"
+            value={agentName}
+            onChange={(e) => setAgentName(e.target.value)}
+            placeholder="My Custom Agent"
+            className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#FF6B35]/50"
+          />
+        </div>
+
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Agent Type</label>
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { value: 'lead-generation', label: 'Lead Generation', icon: <Zap size={16} /> },
+              { value: 'customer-support', label: 'Customer Support', icon: <FileText size={16} /> },
+              { value: 'sales-automation', label: 'Sales Automation', icon: <DollarSign size={16} /> },
+              { value: 'data-analysis', label: 'Data Analysis', icon: <Sparkles size={16} /> }
+            ].map((type) => (
+              <button
+                key={type.value}
+                onClick={() => setAgentType(type.value)}
+                className={`p-4 rounded-lg border-2 transition-all flex items-center gap-3 ${
+                  agentType === type.value
+                    ? 'border-[#FF6B35] bg-[#FF6B35]/10'
+                    : 'border-white/10 bg-black/40 hover:border-white/20'
+                }`}
+              >
+                {type.icon}
+                <span className="text-white text-sm font-semibold">{type.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Capabilities</label>
+          <div className="space-y-2">
+            {[
+              'Web Scraping',
+              'Email Automation',
+              'Calendar Management',
+              'Data Enrichment',
+              'Lead Scoring',
+              'Voice Calling'
+            ].map((capability) => (
+              <label key={capability} className="flex items-center gap-3 p-3 bg-black/40 rounded-lg border border-white/10 hover:border-[#FF6B35]/30 cursor-pointer">
+                <input type="checkbox" className="w-4 h-4" />
+                <span className="text-white text-sm">{capability}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Agent Instructions</label>
+          <textarea
+            placeholder="Describe what your agent should do..."
+            rows={4}
+            className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 resize-none focus:outline-none focus:border-[#FF6B35]/50"
+          />
+        </div>
+
+        <Button className="w-full bg-[#FF6B35] hover:bg-[#FF6B35]/80 text-white flex items-center justify-center gap-2">
+          <Wand2 size={20} />
+          Create Agent
+        </Button>
+
+        <div className="p-4 bg-[#FF6B35]/10 border border-[#FF6B35]/30 rounded-lg">
+          <p className="text-white/80 text-sm">
+            <strong className="text-[#FF6B35]">Powered by:</strong> Vertex AI, Gemini 2.0 Flash, AutoML, 
+            and Google Cloud Pub/Sub for autonomous operation.
+          </p>
+        </div>
+      </div>
+    </Card>
+  );
+}

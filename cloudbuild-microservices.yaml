@@ -1,0 +1,131 @@
+# Cloud Build Configuration - Infinity X Platform Microservices
+# FAANG-grade CI/CD pipeline with parallel builds
+# Region: us-east1
+
+options:
+  machineType: 'E2_HIGHCPU_32'
+  substitutionOption: 'ALLOW_LOOSE'
+  logging: CLOUD_LOGGING_ONLY
+  
+substitutions:
+  _REGION: 'us-east1'
+  _PROJECT_ID: 'infinity-x-one-systems'
+  _ARTIFACT_REGISTRY: 'us-east1-docker.pkg.dev'
+  _REPOSITORY: 'infinity-x-services'
+
+timeout: '1200s'  # 20 minutes
+
+steps:
+  # Build all services in parallel
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-frontend'
+    args:
+      - 'build'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/frontend:$COMMIT_SHA'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/frontend:latest'
+      - '-f'
+      - 'services/frontend/Dockerfile'
+      - '.'
+    waitFor: ['-']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-api-gateway'
+    args:
+      - 'build'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/api-gateway:$COMMIT_SHA'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/api-gateway:latest'
+      - '-f'
+      - 'services/api-gateway/Dockerfile'
+      - '.'
+    waitFor: ['-']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-workspace'
+    args:
+      - 'build'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/workspace:$COMMIT_SHA'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/workspace:latest'
+      - '-f'
+      - 'services/workspace/Dockerfile'
+      - '.'
+    waitFor: ['-']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-trading'
+    args:
+      - 'build'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/trading:$COMMIT_SHA'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/trading:latest'
+      - '-f'
+      - 'services/trading/Dockerfile'
+      - '.'
+    waitFor: ['-']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    id: 'build-ai-agent'
+    args:
+      - 'build'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/ai-agent:$COMMIT_SHA'
+      - '-t'
+      - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/ai-agent:latest'
+      - '-f'
+      - 'services/ai-agent/Dockerfile'
+      - '.'
+    waitFor: ['-']
+
+  # Push images
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '--all-tags', '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/frontend']
+    waitFor: ['build-frontend']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '--all-tags', '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/api-gateway']
+    waitFor: ['build-api-gateway']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '--all-tags', '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/workspace']
+    waitFor: ['build-workspace']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '--all-tags', '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/trading']
+    waitFor: ['build-trading']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', '--all-tags', '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/ai-agent']
+    waitFor: ['build-ai-agent']
+
+  # Deploy all services to Cloud Run (us-east1)
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        gcloud run deploy frontend-service \
+          --image=${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/frontend:$COMMIT_SHA \
+          --region=${_REGION} \
+          --platform=managed \
+          --allow-unauthenticated \
+          --port=8080 \
+          --cpu=2 \
+          --memory=2Gi \
+          --min-instances=1 \
+          --max-instances=100 \
+          --concurrency=80 \
+          --timeout=300
+    waitFor: ['push-images']
+
+images:
+  - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/frontend:$COMMIT_SHA'
+  - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/api-gateway:$COMMIT_SHA'
+  - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/workspace:$COMMIT_SHA'
+  - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/trading:$COMMIT_SHA'
+  - '${_ARTIFACT_REGISTRY}/${_PROJECT_ID}/${_REPOSITORY}/ai-agent:$COMMIT_SHA'

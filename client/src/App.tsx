@@ -26,7 +26,8 @@ import Calendar from "@/pages/Calendar";
 import Workspace from "@/pages/Workspace";
 import CRM from "@/pages/CRM";
 import Settings from "@/pages/Settings";
-import PaperTrade from "@/pages/PaperTrade";
+import PaperTrade from './pages/PaperTrade';
+import Tools from './pages/Tools';
 import Layout from "@/components/Layout";
 
 function Router() {
@@ -56,7 +57,8 @@ function Router() {
       <Route path="/workspace" component={Workspace} />
       <Route path="/crm" component={CRM} />
       <Route path="/settings" component={Settings} />
-      <Route path="/paper-trade" component={PaperTrade} />
+        <Route path="/paper-trade" component={PaperTrade} />
+        <Route path="/tools" component={Tools} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
