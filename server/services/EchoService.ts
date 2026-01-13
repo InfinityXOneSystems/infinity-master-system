@@ -128,7 +128,7 @@ You have access to:
       case 'proposal_generator':
         return await this.generateProposal(params);
       case 'lead_scraper':
-        return await this.scrapeLe ads(params);
+        return await this.scrapeLeads(params);
       case 'agent_builder':
         return await this.buildAgent(params);
       default:
