@@ -46,3 +46,19 @@
 
 ## Target: 10:00 AM Tomorrow
 ## WOW Factor: 2030 Level
+
+
+## BUILDING NOW - /investors Page
+
+- [x] Create /investors route
+- [x] Glassmorphic Bento Grid with framer-motion
+- [x] Tile 1: SOL Avatar (HeyGen + ElevenLabs Echo)
+- [x] Tile 2: Prophet's Ledger (Trade manifest with reasoning)
+- [x] Tile 3: Lead Sniper Heatmap (3D map with live pings)
+- [x] Tile 4: Vision Cortex Live Feed
+- [x] AccessPass kinetic typography input
+- [x] Firestore token validation middleware
+- [x] Tiered access (Observer, Partner, Sovereign)
+- [x] Real simulation data (50 trades, 30 logs)
+- [x] Liquid, responsive transitions
+- [x] 2030-level visual design

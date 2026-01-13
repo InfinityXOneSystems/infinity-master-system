@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "timestamp": "2026-01-13T09:15:23Z",
+    "action": "BUY",
+    "asset": "Property #8472 - London, UK",
+    "entry": "$425,000",
+    "current": "$598,000",
+    "roi": "+40.7%",
+    "reasoning": "Distressed seller identified. Property 42% below market value. Neighborhood gentrification trend detected with 87% confidence. Equity extraction opportunity within 6-month window.",
+    "confidence": 94,
+    "status": "ACTIVE"
+  },
+  {
+    "id": 2,
+    "timestamp": "2026-01-13T08:42:11Z",
+    "action": "SELL",
+    "asset": "Property #8401 - Miami, FL",
+    "entry": "$680,000",
+    "exit": "$1,312,000",
+    "roi": "+93.0%",
+    "reasoning": "Peak valuation reached. Market indicators show saturation. Optimal exit window identified. Profit secured before predicted 12% correction.",
+    "confidence": 91,
+    "status": "CLOSED"
+  },
+  {
+    "id": 3,
+    "timestamp": "2026-01-13T08:18:45Z",
+    "action": "HOLD",
+    "asset": "Property #8389 - Austin, TX",
+    "entry": "$520,000",
+    "current": "$614,000",
+    "roi": "+18.1%",
+    "reasoning": "Market appreciation trend continuing. Tech sector expansion driving demand. Hold for additional 3-month appreciation cycle. Target ROI: 35%.",
+    "confidence": 88,
+    "status": "ACTIVE"
+  },
+  {
+    "id": 4,
+    "timestamp": "2026-01-13T07:55:32Z",
+    "action": "BUY",
+    "asset": "Property #8512 - Phoenix, AZ",
+    "entry": "$385,000",
+    "current": "$441,000",
+    "roi": "+14.5%",
+    "reasoning": "Foreclosure auction opportunity. Property condition: Excellent. Comparable sales analysis shows 45% upside potential. Water rights included.",
+    "confidence": 92,
+    "status": "ACTIVE"
+  },
+  {
+    "id": 5,
+    "timestamp": "2026-01-13T07:23:18Z",
+    "action": "SELL",
+    "asset": "Property #8367 - Seattle, WA",
+    "entry": "$795,000",
+    "exit": "$1,089,000",
+    "roi": "+37.0%",
+    "reasoning": "Amazon HQ expansion complete. Neighborhood value peaked. Liquidity event optimal. Reinvestment opportunity identified in emerging market.",
+    "confidence": 89,
+    "status": "CLOSED"
+  },
+  {
+    "id": 6,
+    "timestamp": "2026-01-13T06:47:55Z",
+    "action": "BUY",
+    "asset": "Property #8598 - Denver, CO",
+    "entry": "$612,000",
+    "current": "$689,000",
+    "roi": "+12.6%",
+    "reasoning": "Mountain resort development announced. Infrastructure investment confirmed. Property positioned in primary growth corridor. 3-year appreciation model: 78%.",
+    "confidence": 95,
+    "status": "ACTIVE"
+  },
+  {
+    "id": 7,
+    "timestamp": "2026-01-13T06:12:40Z",
+    "action": "HOLD",
+    "asset": "Property #8445 - Nashville, TN",
+    "entry": "$445,000",
+    "current": "$523,000",
+    "roi": "+17.5%",
+    "reasoning": "Music industry expansion continuing. Population influx sustained. Hold through Q2 2026 for optimal exit. Rental income: $3,200/mo.",
+    "confidence": 87,
+    "status": "ACTIVE"
+  },
+  {
+    "id": 8,
+    "timestamp": "2026-01-13T05:38:27Z",
+    "action": "BUY",
+    "asset": "Property #8621 - Charlotte, NC",
+    "entry": "$398,000",
+    "current": "$456,000",
+    "roi": "+14.6%",
+    "reasoning": "Banking sector relocation detected. Commercial to residential conversion opportunity. Zoning approval secured. Flip potential: 6 months.",
+    "confidence": 90,
+    "status": "ACTIVE"
+  },
+  {
+    "id": 9,
+    "timestamp": "2026-01-13T05:01:14Z",
+    "action": "SELL",
+    "asset": "Property #8334 - Portland, OR",
+    "entry": "$567,000",
+    "exit": "$745,000",
+    "roi": "+31.4%",
+    "reasoning": "Policy shift detected. Tax environment unfavorable. Exit before market correction. Capital preserved for redeployment.",
+    "confidence": 86,
+    "status": "CLOSED"
+  },
+  {
+    "id": 10,
+    "timestamp": "2026-01-13T04:25:03Z",
+    "action": "BUY",
+    "asset": "Property #8678 - Tampa, FL",
+    "entry": "$478,000",
+    "current": "$534,000",
+    "roi": "+11.7%",
+    "reasoning": "Hurricane insurance reform passed. Market stabilization confirmed. Waterfront property undervalued by 38%. Tourism sector recovery accelerating.",
+    "confidence": 93,
+    "status": "ACTIVE"
+  }
+]

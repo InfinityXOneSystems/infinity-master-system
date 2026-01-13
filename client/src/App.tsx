@@ -31,6 +31,7 @@ import PaperTrade from './pages/PaperTrade';
 import Tools from './pages/Tools';
 import NoCodeBuilder from './pages/NoCodeBuilder';
 import AgentWidget from './pages/AgentWidget';
+import Investors from '@/pages/Investors';
 import Layout from "@/components/Layout";
 
 function Router() {
@@ -65,6 +66,7 @@ function Router() {
         <Route path="/tools" component={Tools} />
       <Route path="/nocode-builder" component={NoCodeBuilder} />
       <Route path="/agent-widget" component={AgentWidget} />
+      <Route path="/investors" component={Investors} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
