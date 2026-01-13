@@ -12,29 +12,18 @@ import {
   Rocket,
   CreditCard,
   CheckCircle2,
-  Play
+  Play,
+  Target
 } from 'lucide-react';
 // import { Helmet } from 'react-helmet'; // Removed for now
 import { Button } from '@/components/ui/button';
-import { useToast } from '@/hooks/use-toast';
 import NeuralNetworkCanvas from '@/components/NeuralNetworkCanvas';
-import ModeToggle from '@/components/ModeToggle';
 import IntelligencePipeline from '@/components/IntelligencePipeline';
 import WorkflowNeuralGrid from '@/components/WorkflowNeuralGrid';
 import ArchitectAvatar from '@/components/ArchitectAvatar';
 
 const HomePage = () => {
   const [, setLocation] = useLocation();
-  const { toast } = useToast();
-
-  const handleRequestAccess = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Access Requested",
-      description: "Your node request has been queued. We will contact you shortly.",
-      duration: 5000,
-    });
-  };
 
   const features = [
     {
@@ -113,17 +102,16 @@ const HomePage = () => {
               <span className="text-white/90 text-[10px] md:text-xs tracking-widest uppercase font-bold">System Online v4.2</span>
             </motion.div>
 
-            {/* Lead Sniper Red Circle Logo */}
+            {/* Lead Sniper Logo - Matching Lead Sniper Page */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.1 }}
-              className="mb-6 md:mb-8"
+              className="mb-8 md:mb-10 flex items-center gap-4"
             >
-              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-red-600 to-red-800 flex items-center justify-center shadow-[0_0_40px_rgba(220,38,38,0.6)] border-2 border-red-500">
-                <div className="w-20 h-20 md:w-28 md:h-28 rounded-full border-4 border-white/20 flex items-center justify-center">
-                  <Zap className="w-10 h-10 md:w-14 md:h-14 text-white" strokeWidth={3} />
-                </div>
+              <div className="relative">
+                <Target className="w-16 h-16 md:w-20 md:h-20 text-red-500" strokeWidth={2.5} />
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-[#39FF14] rounded-full animate-pulse shadow-[0_0_15px_rgba(57,255,20,0.8)]" />
               </div>
             </motion.div>
 
@@ -131,19 +119,12 @@ const HomePage = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.1] mb-8 md:mb-10 drop-shadow-2xl font-orbitron"
+              className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-wider leading-[1.1] mb-8 md:mb-10 drop-shadow-2xl font-orbitron"
             >
-              <span className="text-[#39FF14] text-glow">LEAD SNIPER</span>
+              LEAD <span className="text-red-500">SNIPER</span>
             </motion.h1>
 
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-6 mb-10 md:mt-8 md:mb-16 w-full max-w-sm md:max-w-none flex justify-center" 
-            >
-              <ModeToggle className="" />
-            </motion.div>
+
 
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
