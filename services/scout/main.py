@@ -43,7 +43,7 @@ def scrape_hoa_portal_stlucie():
             'status': 'unpaid_60_days',
             'source': 'hoa_portal_stlucie',
             'county': 'St. Lucie',
-            'discovered_at': datetime.utcnow().isoformat()
+            'discovered_at': datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S.%fZ')
         }
     ]
     
@@ -65,7 +65,7 @@ def scrape_hoa_portal_palmbeach():
             'status': 'unpaid_90_days',
             'source': 'hoa_portal_palmbeach',
             'county': 'Palm Beach',
-            'discovered_at': datetime.utcnow().isoformat()
+            'discovered_at': datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S.%fZ')
         }
     ]
     
@@ -87,7 +87,7 @@ def scrape_hoa_portal_martin():
             'status': 'unpaid_30_days',
             'source': 'hoa_portal_martin',
             'county': 'Martin',
-            'discovered_at': datetime.utcnow().isoformat()
+            'discovered_at': datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S.%fZ')
         }
     ]
     
@@ -111,7 +111,7 @@ def fetch_ucc1_filings():
             'secured_amount': 50000.00,
             'source': 'ucc1_filing',
             'county': 'St. Lucie',
-            'discovered_at': datetime.utcnow().isoformat()
+            'discovered_at': datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S.%fZ')
         }
     ]
     
@@ -131,7 +131,7 @@ def scrape_probate_records(county):
             'case_number': 'PR-2026-000567',
             'source': f'probate_{county.lower().replace(" ", "_")}',
             'county': county,
-            'discovered_at': datetime.utcnow().isoformat()
+            'discovered_at': datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S.%fZ')
         }
     ]
     

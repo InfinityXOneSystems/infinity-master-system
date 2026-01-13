@@ -1367,3 +1367,114 @@
 - [ ] Verify self-protection mechanisms work
 - [ ] Run 48-hour autonomous wealth-seeking test
 - [ ] Measure actual wealth generation vs. baseline
+
+
+## 👁️ VISION CORTEX & MULTI-MIND BOARD ROOM [GENESIS FINALIZATION]
+
+### Vision Cortex Service
+- [ ] Build vision-cortex Cloud Run service with Vertex AI Vision API
+- [ ] Implement satellite view analysis (Google Maps API)
+- [ ] Implement street-level metadata scanning
+- [ ] Build Wealth Indicators detection (roof quality, landscaping, blue tarps, overgrown lawns)
+- [ ] Create OCR engine for FL Condo Meeting Minutes
+- [ ] Build FS 720.303 portal document OCR
+- [ ] Implement Ideas Engine for under-optimized land identification
+- [ ] Deploy vision-cortex to Cloud Run us-central1
+- [ ] Test Vision API with sample property addresses
+
+### Multi-Mind Board Room (Google Chat)
+- [ ] Create "InfinityX Board Room" Google Chat space
+- [ ] Set up 5 incoming webhooks (Scout, Prophet, Closer, Watchman, Evolver)
+- [ ] Configure Pub/Sub topic for cross-agent communication
+- [ ] Program Scout personality and message templates
+- [ ] Program Prophet personality and message templates
+- [ ] Program Closer personality and message templates
+- [ ] Program Watchman personality and message templates
+- [ ] Program Evolver personality and message templates
+- [ ] Send Board Room invite to info@infinityxoneintelligence.com
+- [ ] Test Scout first transmission
+
+### Vision-Scout Integration
+- [ ] Update Scout service to call Vision Cortex API
+- [ ] Route all leads through Vision analysis before Board Room
+- [ ] Append visual analysis to Scout reports
+- [ ] Test end-to-end Scout → Vision → Board Room flow
+
+### Prophet Service
+- [ ] Build prophet-service with Gemini 2.0 Flash integration
+- [ ] Implement 180-Day Distress Probability calculation
+- [ ] Connect to BigQuery raw_leads table
+- [ ] Implement Master Production Sheet logging
+- [ ] Set up Redis Wealth-Memory mirroring
+- [ ] Deploy prophet-service to Cloud Run us-central1
+- [ ] Test Prophet with sample leads
+- [ ] Configure Prophet to respond to Scout in Board Room
+
+### Executive Alert System
+- [ ] Build $200k+ equity threshold detection
+- [ ] Configure alert notification system
+- [ ] Test high-value lead alerting
+
+### Scout Service [COMPLETED]
+- [x] Build Scout service with Python 3.11 Flask + Gunicorn
+- [x] Implement Florida HOA portal scrapers (St. Lucie, Palm Beach, Martin counties)
+- [x] Implement UCC-1 business loan filing monitor
+- [x] Implement probate court record scraper
+- [x] Create BigQuery raw_leads table
+- [x] Deploy Scout to Cloud Run us-central1
+- [x] Test first scrape (7 leads found)
+- [x] Fix BigQuery insert (leads_inserted=0)
+
+### Google Workspace Genesis [COMPLETED]
+- [x] Create WorkspaceGenesis_DEPLOY.gs Google Apps Script
+- [x] Implement Drive hierarchy creation (Intelligence_Engine folder)
+- [x] Implement Master Production Sheet creation
+- [x] Implement System Operations Calendar creation
+- [x] Add event logging functions
+- [x] Add BigQuery sync trigger
+- [x] Add webhook endpoints
+
+## 🚀 PHASE 2: VISION CORTEX & MULTI-MIND BOARD ROOM (EXECUTIVE DIRECTIVE - Jan 12, 2026)
+
+### Vision Cortex Deployment (The Eyes)
+- [ ] Deploy vision-cortex service to Cloud Run (us-central1, 2Gi/1CPU)
+- [ ] Integrate Vertex AI Vision for satellite imagery analysis
+- [ ] Implement OCR pipeline for FS 720.303 condo disclosure documents
+- [ ] Build Ideas Engine for high-yield rescue target identification
+- [ ] Test satellite distress marker detection (blue tarps, debris, pool neglect)
+- [ ] Verify Google Maps API integration for property imagery
+
+### BigQuery Schema Fix (CRITICAL BUG - leads_inserted=0)
+- [ ] Audit raw_leads table schema vs Scout JSON output
+- [ ] Fix schema mismatch causing zero insertions
+- [ ] Update Scout service to match BigQuery column types
+- [ ] Verify data insertion with test scrape
+- [ ] Confirm all 7 leads from Scout test are stored correctly
+
+### Multi-Mind Board Room (The Voice - Agent-to-Agent Communication)
+- [ ] Create "InfinityX Board Room" Google Chat Space
+- [ ] Configure 5 incoming webhooks (Scout, Prophet, Closer, Watchman, Evolver)
+- [ ] Implement Scout personality: "I've found 7 new leads in Palm Beach. Sending to Vision Cortex."
+- [ ] Implement Prophet personality: "Lead #4 has 92% distress probability. Closer, initiate contact."
+- [ ] Implement Closer personality: "Drafting rescue offer for Lead #4. Voice script queued."
+- [ ] Implement Watchman personality: "System healthy. Schema mismatch fixed. Watchman on guard."
+- [ ] Implement Evolver personality: "Pivoting 15% resources to Port St. Lucie based on ROI data."
+- [ ] Build Pub/Sub cross-communication architecture
+- [ ] Enable agents to read each other's messages and respond autonomously
+- [ ] Test Scout → Board Room notification with property details
+
+### End-to-End Integration Pipeline
+- [ ] Connect Scout → Vision Cortex → Board Room pipeline
+- [ ] Test complete workflow: Scout finds lead → Vision analyzes → Board Room notifies
+- [ ] Verify Prophet can read Scout messages and respond with AI scoring
+- [ ] Test Closer receiving Prophet recommendations and drafting outreach
+- [ ] Document Multi-Mind Communication Protocol
+- [ ] Capture proof-of-life screenshot showing agent conversation
+- [ ] Send first Board Room notification to Chairman
+
+### Success Criteria
+- [ ] Vision Cortex deployed and analyzing properties
+- [ ] BigQuery receiving and storing all lead data (0% loss)
+- [ ] Board Room showing autonomous agent conversations
+- [ ] Scout → Vision → Board Room pipeline operational
+- [ ] Chairman receives first "Alpha Alert" notification in Google Chat
