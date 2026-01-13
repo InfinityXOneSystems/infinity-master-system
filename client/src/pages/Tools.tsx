@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FileText, Sparkles, Bot, Zap, DollarSign, FileCheck, Wand2, Download, Send } from 'lucide-react';
+import { FileText, Sparkles, Bot, Zap, DollarSign, FileCheck, Wand2, Download, Send, Search, Target } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { trpc } from '@/lib/trpc';
 
-type Tool = 'invoice' | 'proposal' | 'agent-builder';
+type Tool = 'invoice' | 'proposal' | 'agent-builder' | 'lead-scraper';
 
 export default function Tools() {
   const [activeTool, setActiveTool] = useState<Tool | null>(null);
@@ -34,6 +34,14 @@ export default function Tools() {
       icon: <Bot size={48} />,
       color: '#FF6B35',
       gradient: 'from-[#FF6B35]/20 to-[#FF6B35]/5'
+    },
+    {
+      id: 'lead-scraper' as Tool,
+      title: 'Lead Scraper',
+      description: 'Find leads across social media and government data sources',
+      icon: <Target size={48} />,
+      color: '#9D4EDD',
+      gradient: 'from-[#9D4EDD]/20 to-[#9D4EDD]/5'
     }
   ];
 
@@ -112,6 +120,7 @@ export default function Tools() {
               {activeTool === 'invoice' && <InvoiceGenerator />}
               {activeTool === 'proposal' && <ProposalGenerator />}
               {activeTool === 'agent-builder' && <AgentBuilder />}
+              {activeTool === 'lead-scraper' && <LeadScraper />}
             </motion.div>
           </AnimatePresence>
         )}
@@ -474,6 +483,228 @@ function AgentBuilder() {
           <p className="text-white/80 text-sm">
             <strong className="text-[#FF6B35]">Powered by:</strong> Vertex AI, Gemini 2.0 Flash, AutoML, 
             and Google Cloud Pub/Sub for autonomous operation.
+          </p>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+
+// Lead Scraper Component
+function LeadScraper() {
+  const [industry, setIndustry] = useState('');
+  const [location, setLocation] = useState('');
+  const [platforms, setPlatforms] = useState<string[]>([]);
+  const [isScraping, setIsScraping] = useState(false);
+  const [results, setResults] = useState<any[]>([]);
+
+  const industries = [
+    'Real Estate',
+    'Construction',
+    'Healthcare',
+    'Technology',
+    'Finance',
+    'Retail',
+    'Manufacturing',
+    'Hospitality',
+    'Education',
+    'Legal Services'
+  ];
+
+  const socialPlatforms = [
+    { id: 'linkedin', name: 'LinkedIn', icon: '💼' },
+    { id: 'facebook', name: 'Facebook', icon: '📘' },
+    { id: 'instagram', name: 'Instagram', icon: '📷' },
+    { id: 'twitter', name: 'Twitter/X', icon: '🐦' }
+  ];
+
+  const togglePlatform = (platformId: string) => {
+    setPlatforms(prev =>
+      prev.includes(platformId)
+        ? prev.filter(p => p !== platformId)
+        : [...prev, platformId]
+    );
+  };
+
+  const handleScrape = async () => {
+    setIsScraping(true);
+    // Simulate scraping
+    setTimeout(() => {
+      setResults([
+        {
+          id: 1,
+          name: 'John Smith',
+          company: 'ABC Construction',
+          title: 'CEO',
+          email: 'john@abcconstruction.com',
+          phone: '(555) 123-4567',
+          source: 'LinkedIn'
+        },
+        {
+          id: 2,
+          name: 'Sarah Johnson',
+          company: 'XYZ Builders',
+          title: 'VP Operations',
+          email: 'sarah@xyzbuilders.com',
+          phone: '(555) 987-6543',
+          source: 'Government Data'
+        },
+        {
+          id: 3,
+          name: 'Mike Davis',
+          company: 'Premier Homes',
+          title: 'Director',
+          email: 'mike@premierhomes.com',
+          phone: '(555) 456-7890',
+          source: 'Facebook'
+        }
+      ]);
+      setIsScraping(false);
+    }, 3000);
+  };
+
+  return (
+    <Card className="p-8 bg-black/40 backdrop-blur-xl border-white/10">
+      <div className="flex items-center gap-3 mb-8">
+        <Target className="text-[#9D4EDD]" size={32} />
+        <div>
+          <h2 className="text-3xl font-bold text-white font-orbitron">Lead Scraper</h2>
+          <p className="text-white/60">Find leads across social media and government data sources</p>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        {/* Industry Selection */}
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Target Industry</label>
+          <select
+            value={industry}
+            onChange={(e) => setIndustry(e.target.value)}
+            className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white focus:outline-none focus:border-[#9D4EDD]/50"
+          >
+            <option value="">Select an industry...</option>
+            {industries.map((ind) => (
+              <option key={ind} value={ind}>
+                {ind}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Location */}
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Location / Region</label>
+          <input
+            type="text"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            placeholder="e.g., Treasure Coast, FL or New York, NY"
+            className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#9D4EDD]/50"
+          />
+        </div>
+
+        {/* Social Media Platforms */}
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Social Media Platforms</label>
+          <div className="grid grid-cols-2 gap-3">
+            {socialPlatforms.map((platform) => (
+              <button
+                key={platform.id}
+                onClick={() => togglePlatform(platform.id)}
+                className={`p-4 rounded-lg border-2 transition-all flex items-center gap-3 ${
+                  platforms.includes(platform.id)
+                    ? 'border-[#9D4EDD] bg-[#9D4EDD]/10'
+                    : 'border-white/10 bg-black/40 hover:border-white/20'
+                }`}
+              >
+                <span className="text-2xl">{platform.icon}</span>
+                <span className="text-white text-sm font-semibold">{platform.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Government Data Toggle */}
+        <label className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-white/10 hover:border-[#9D4EDD]/30 cursor-pointer">
+          <input type="checkbox" className="w-5 h-5" />
+          <div>
+            <span className="text-white font-semibold">Include Government Data</span>
+            <p className="text-white/60 text-xs">Business licenses, permits, registrations</p>
+          </div>
+        </label>
+
+        {/* Scrape Button */}
+        <Button
+          onClick={handleScrape}
+          disabled={!industry || !location || isScraping}
+          className="w-full bg-[#9D4EDD] hover:bg-[#9D4EDD]/80 text-white flex items-center justify-center gap-2"
+        >
+          {isScraping ? (
+            <>
+              <Sparkles size={20} className="animate-spin" />
+              Scraping Leads...
+            </>
+          ) : (
+            <>
+              <Search size={20} />
+              Start Scraping
+            </>
+          )}
+        </Button>
+
+        {/* Results */}
+        {results.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="space-y-4"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-white font-bold text-lg">
+                Found {results.length} Leads
+              </h3>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" className="flex items-center gap-2">
+                  <Download size={14} />
+                  Export CSV
+                </Button>
+                <Button variant="outline" size="sm" className="flex items-center gap-2">
+                  <FileText size={14} />
+                  Save to Drive
+                </Button>
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              {results.map((lead) => (
+                <Card key={lead.id} className="p-4 bg-black/60 border-white/10">
+                  <div className="flex items-start justify-between">
+                    <div className="space-y-1">
+                      <h4 className="text-white font-bold">{lead.name}</h4>
+                      <p className="text-white/60 text-sm">
+                        {lead.title} at {lead.company}
+                      </p>
+                      <div className="flex gap-4 text-sm text-white/40 mt-2">
+                        <span>📧 {lead.email}</span>
+                        <span>📞 {lead.phone}</span>
+                      </div>
+                    </div>
+                    <span className="px-3 py-1 bg-[#9D4EDD]/20 text-[#9D4EDD] text-xs rounded-full">
+                      {lead.source}
+                    </span>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Info Banner */}
+        <div className="p-4 bg-[#9D4EDD]/10 border border-[#9D4EDD]/30 rounded-lg">
+          <p className="text-white/80 text-sm">
+            <strong className="text-[#9D4EDD]">Powered by:</strong> Playwright web scraping, 
+            Vertex AI lead scoring, BigQuery storage, and your existing social media scrapers.
           </p>
         </div>
       </div>
