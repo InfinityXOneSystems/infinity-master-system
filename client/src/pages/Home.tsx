@@ -38,32 +38,32 @@ const HomePage = () => {
 
   const features = [
     {
-      title: "Vision Cortex",
-      desc: "The central cognitive engine. Processes multimodal data streams to derive actionable signal.",
-      icon: <Brain size={24} />,
-      color: "#3399FF",
-      link: "/vision-cortex"
-    },
-    {
-      title: "Quantum X Builder",
-      desc: "Generative architectural engine capable of scaffolding complex software infrastructures.",
-      icon: <Hammer size={24} />,
-      color: "#33DDFF",
-      link: "/quantum-x-builder"
-    },
-    {
-      title: "Predictive Engine",
-      desc: "AI-driven market forecasting and trend analysis with 94% historical accuracy.",
-      icon: <Activity size={24} />,
+      title: "Lead Sniper AI",
+      desc: "Autonomous lead generation that never sleeps. Finds, qualifies, and engages prospects 24/7.",
+      icon: <Zap size={24} />,
       color: "#39FF14",
-      link: "/predict"
+      link: "/lead-sniper"
     },
     {
-      title: "Simulation Core",
-      desc: "Run Monte Carlo simulations on business strategies before deploying capital.",
-      icon: <Rocket size={24} />,
+      title: "AI Voice (Echo)",
+      desc: "Natural voice conversations powered by advanced text-to-speech. Your AI speaks like a human.",
+      icon: <Activity size={24} />,
+      color: "#3399FF",
+      link: "/voice"
+    },
+    {
+      title: "Workspace Automation",
+      desc: "Full Google Workspace integration. Gmail, Calendar, Drive, and Keep on autopilot.",
+      icon: <Brain size={24} />,
+      color: "#00FFFF",
+      link: "/workspace"
+    },
+    {
+      title: "AI Tools Suite",
+      desc: "Invoice generator, proposal writer, investment calculator, and smart notepad.",
+      icon: <Hammer size={24} />,
       color: "#D946EF",
-      link: "/simulate"
+      link: "/tools"
     }
   ];
 
@@ -119,8 +119,8 @@ const HomePage = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[1.1] mb-8 md:mb-10 drop-shadow-2xl font-orbitron"
             >
-              INTELLIGENCE <br />
-              <span className="text-[#3399FF] text-glow">REDEFINED</span>
+              LEAD SNIPER <br />
+              <span className="text-[#39FF14] text-glow">AI AUTOMATION</span>
             </motion.h1>
 
             <motion.div
@@ -138,8 +138,8 @@ const HomePage = () => {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-lg md:text-2xl text-white/80 max-w-3xl font-light leading-relaxed mb-10 md:mb-16 drop-shadow-md px-4"
             >
-              We are building the neural architecture for the next generation of business. 
-              Real-time data. Autonomous agents. Absolute clarity.
+              Your autonomous AI partner that finds, qualifies, and engages leads 24/7. 
+              Zero human intervention. Maximum results. Pure automation.
             </motion.p>
 
             {/* 4-BUTTON PACK */}
@@ -150,31 +150,31 @@ const HomePage = () => {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full max-w-5xl px-4"
             >
               <Button 
-                onClick={() => setLocation('/vision-cortex')}
-                className="h-14 bg-[#3399FF] hover:bg-[#2288EE] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(51,153,255,0.4)] hover:shadow-[0_0_30px_rgba(51,153,255,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
+                onClick={() => setLocation('/lead-sniper')}
+                className="h-14 bg-[#39FF14] hover:bg-[#32cc12] text-black text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.4)] hover:shadow-[0_0_30px_rgba(57,255,20,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
               >
-                <Brain size={18} /> Vision Cortex
+                <Zap size={18} /> Start Lead Sniper
               </Button>
               
               <Button 
-                onClick={() => setLocation('/quantum-x-builder')}
-                className="h-14 bg-[#00FFFF] hover:bg-[#00DDDD] text-black text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.4)] hover:shadow-[0_0_30px_rgba(0,255,255,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
+                onClick={() => setLocation('/tools')}
+                className="h-14 bg-[#3399FF] hover:bg-[#2288EE] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(51,153,255,0.4)] hover:shadow-[0_0_30px_rgba(51,153,255,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
               >
-                <Hammer size={18} /> Quantum X
+                <Hammer size={18} /> AI Tools
               </Button>
 
               <Button 
-                onClick={() => setLocation('/demos')}
-                className="h-14 bg-[#000] border border-white/20 hover:border-[#39FF14] text-white hover:text-[#39FF14] text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_20px_rgba(57,255,20,0.3)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
+                onClick={() => setLocation('/workspace')}
+                className="h-14 bg-[#00FFFF] hover:bg-[#00DDDD] text-black text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.4)] hover:shadow-[0_0_30px_rgba(0,255,255,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
               >
-                <Play size={18} /> Live Demo
+                <Brain size={18} /> Workspace
               </Button>
 
               <Button 
                 onClick={() => setLocation('/auth')}
-                className="h-14 bg-[#39FF14] hover:bg-[#32cc12] text-black text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.4)] hover:shadow-[0_0_30px_rgba(57,255,20,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
+                className="h-14 bg-[#000] border border-[#39FF14] hover:bg-[#39FF14] text-[#39FF14] hover:text-black text-sm font-bold uppercase tracking-wider rounded-xl shadow-[0_0_20px_rgba(57,255,20,0.4)] hover:shadow-[0_0_30px_rgba(57,255,20,0.6)] hover:-translate-y-1 transition-all flex items-center justify-center gap-2 w-full touch-target"
               >
-                <Sparkles size={18} /> Sign Up Now
+                <Sparkles size={18} /> Sign Up Free
               </Button>
             </motion.div>
           </div>
@@ -182,7 +182,7 @@ const HomePage = () => {
           <div className="flex justify-center mt-16 md:mt-24 mb-12 relative z-10 w-full px-4">
              <div className="max-w-4xl text-center">
                <h3 className="text-lg md:text-2xl font-medium leading-tight text-white/90 drop-shadow-lg">
-                 <span className="text-glow-green">Unlock your mind & Ideas and remove the noise</span> and <span className="text-glow-green">unleash your inner genius</span>
+                 <span className="text-glow-green">Find leads while you sleep.</span> Your AI agent <span className="text-glow-green">never stops hunting.</span>
                </h3>
              </div>
           </div>
