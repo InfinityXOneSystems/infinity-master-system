@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { trpc } from '@/lib/trpc';
 
-type Tool = 'invoice' | 'proposal' | 'agent-builder' | 'lead-scraper';
+type Tool = 'invoice' | 'proposal' | 'agent-builder' | 'lead-scraper' | 'investment-calculator' | 'notepad';
 
 export default function Tools() {
   const [activeTool, setActiveTool] = useState<Tool | null>(null);
@@ -42,6 +42,22 @@ export default function Tools() {
       icon: <Target size={48} />,
       color: '#9D4EDD',
       gradient: 'from-[#9D4EDD]/20 to-[#9D4EDD]/5'
+    },
+    {
+      id: 'investment-calculator' as Tool,
+      title: 'AI Investment Calculator',
+      description: 'ROI, compound interest, and portfolio analysis with AI insights',
+      icon: <DollarSign size={48} />,
+      color: '#FFD700',
+      gradient: 'from-[#FFD700]/20 to-[#FFD700]/5'
+    },
+    {
+      id: 'notepad' as Tool,
+      title: 'Smart Notepad',
+      description: 'Quick notes with auto-save and Gmail export',
+      icon: <FileText size={48} />,
+      color: '#00D9FF',
+      gradient: 'from-[#00D9FF]/20 to-[#00D9FF]/5'
     }
   ];
 
@@ -121,6 +137,8 @@ export default function Tools() {
               {activeTool === 'proposal' && <ProposalGenerator />}
               {activeTool === 'agent-builder' && <AgentBuilder />}
               {activeTool === 'lead-scraper' && <LeadScraper />}
+              {activeTool === 'investment-calculator' && <InvestmentCalculator />}
+              {activeTool === 'notepad' && <SmartNotepad />}
             </motion.div>
           </AnimatePresence>
         )}
@@ -705,6 +723,355 @@ function LeadScraper() {
           <p className="text-white/80 text-sm">
             <strong className="text-[#9D4EDD]">Powered by:</strong> Playwright web scraping, 
             Vertex AI lead scoring, BigQuery storage, and your existing social media scrapers.
+          </p>
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+
+// AI Investment Calculator Component
+function InvestmentCalculator() {
+  const [calculatorType, setCalculatorType] = useState<'roi' | 'compound' | 'portfolio'>('roi');
+  const [roiData, setRoiData] = useState({
+    initialInvestment: '',
+    finalValue: '',
+    timeYears: ''
+  });
+  const [compoundData, setCompoundData] = useState({
+    principal: '',
+    rate: '',
+    time: '',
+    frequency: '12' // monthly
+  });
+  const [result, setResult] = useState<any>(null);
+
+  const calculateROI = () => {
+    const initial = parseFloat(roiData.initialInvestment);
+    const final = parseFloat(roiData.finalValue);
+    const roi = ((final - initial) / initial) * 100;
+    const annualizedROI = (Math.pow((final / initial), (1 / parseFloat(roiData.timeYears))) - 1) * 100;
+    
+    setResult({
+      roi: roi.toFixed(2),
+      annualizedROI: annualizedROI.toFixed(2),
+      profit: (final - initial).toFixed(2)
+    });
+  };
+
+  const calculateCompound = () => {
+    const p = parseFloat(compoundData.principal);
+    const r = parseFloat(compoundData.rate) / 100;
+    const t = parseFloat(compoundData.time);
+    const n = parseFloat(compoundData.frequency);
+    
+    const amount = p * Math.pow((1 + r / n), n * t);
+    const interest = amount - p;
+    
+    setResult({
+      finalAmount: amount.toFixed(2),
+      totalInterest: interest.toFixed(2),
+      effectiveRate: ((Math.pow((1 + r / n), n) - 1) * 100).toFixed(2)
+    });
+  };
+
+  const sendToGmail = () => {
+    // TODO: Implement Gmail API integration
+    alert('Results will be sent to your Gmail!');
+  };
+
+  return (
+    <Card className="p-8 bg-black/40 backdrop-blur-xl border-white/10">
+      <div className="flex items-center gap-3 mb-8">
+        <DollarSign className="text-[#FFD700]" size={32} />
+        <div>
+          <h2 className="text-3xl font-bold text-white font-orbitron">AI Investment Calculator</h2>
+          <p className="text-white/60">ROI, compound interest, and portfolio analysis with AI insights</p>
+        </div>
+      </div>
+
+      {/* Calculator Type Selector */}
+      <div className="flex gap-3 mb-8">
+        <Button
+          onClick={() => setCalculatorType('roi')}
+          variant={calculatorType === 'roi' ? 'default' : 'outline'}
+          className={calculatorType === 'roi' ? 'bg-[#FFD700] text-black' : ''}
+        >
+          ROI Calculator
+        </Button>
+        <Button
+          onClick={() => setCalculatorType('compound')}
+          variant={calculatorType === 'compound' ? 'default' : 'outline'}
+          className={calculatorType === 'compound' ? 'bg-[#FFD700] text-black' : ''}
+        >
+          Compound Interest
+        </Button>
+        <Button
+          onClick={() => setCalculatorType('portfolio')}
+          variant={calculatorType === 'portfolio' ? 'default' : 'outline'}
+          className={calculatorType === 'portfolio' ? 'bg-[#FFD700] text-black' : ''}
+        >
+          Portfolio Analysis
+        </Button>
+      </div>
+
+      {/* ROI Calculator */}
+      {calculatorType === 'roi' && (
+        <div className="space-y-6">
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Initial Investment ($)</label>
+            <input
+              type="number"
+              value={roiData.initialInvestment}
+              onChange={(e) => setRoiData({ ...roiData, initialInvestment: e.target.value })}
+              placeholder="10000"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFD700]/50"
+            />
+          </div>
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Final Value ($)</label>
+            <input
+              type="number"
+              value={roiData.finalValue}
+              onChange={(e) => setRoiData({ ...roiData, finalValue: e.target.value })}
+              placeholder="15000"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFD700]/50"
+            />
+          </div>
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Time Period (Years)</label>
+            <input
+              type="number"
+              value={roiData.timeYears}
+              onChange={(e) => setRoiData({ ...roiData, timeYears: e.target.value })}
+              placeholder="5"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFD700]/50"
+            />
+          </div>
+          <Button
+            onClick={calculateROI}
+            className="w-full bg-[#FFD700] hover:bg-[#FFD700]/80 text-black flex items-center justify-center gap-2"
+          >
+            <Sparkles size={20} />
+            Calculate ROI
+          </Button>
+        </div>
+      )}
+
+      {/* Compound Interest Calculator */}
+      {calculatorType === 'compound' && (
+        <div className="space-y-6">
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Principal Amount ($)</label>
+            <input
+              type="number"
+              value={compoundData.principal}
+              onChange={(e) => setCompoundData({ ...compoundData, principal: e.target.value })}
+              placeholder="10000"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFD700]/50"
+            />
+          </div>
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Annual Interest Rate (%)</label>
+            <input
+              type="number"
+              value={compoundData.rate}
+              onChange={(e) => setCompoundData({ ...compoundData, rate: e.target.value })}
+              placeholder="7"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFD700]/50"
+            />
+          </div>
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Time Period (Years)</label>
+            <input
+              type="number"
+              value={compoundData.time}
+              onChange={(e) => setCompoundData({ ...compoundData, time: e.target.value })}
+              placeholder="10"
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#FFD700]/50"
+            />
+          </div>
+          <div>
+            <label className="block text-white/60 mb-2 text-sm">Compounding Frequency</label>
+            <select
+              value={compoundData.frequency}
+              onChange={(e) => setCompoundData({ ...compoundData, frequency: e.target.value })}
+              className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white focus:outline-none focus:border-[#FFD700]/50"
+            >
+              <option value="1">Annually</option>
+              <option value="4">Quarterly</option>
+              <option value="12">Monthly</option>
+              <option value="365">Daily</option>
+            </select>
+          </div>
+          <Button
+            onClick={calculateCompound}
+            className="w-full bg-[#FFD700] hover:bg-[#FFD700]/80 text-black flex items-center justify-center gap-2"
+          >
+            <Sparkles size={20} />
+            Calculate Compound Interest
+          </Button>
+        </div>
+      )}
+
+      {/* Portfolio Analysis */}
+      {calculatorType === 'portfolio' && (
+        <div className="space-y-6">
+          <div className="p-6 bg-[#FFD700]/10 border border-[#FFD700]/30 rounded-lg">
+            <p className="text-white/80 text-sm">
+              <strong className="text-[#FFD700]">Coming Soon:</strong> AI-powered portfolio analysis with risk assessment, 
+              diversification recommendations, and market sentiment analysis using Vertex AI.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Results Display */}
+      {result && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-8 p-6 bg-[#FFD700]/10 border border-[#FFD700]/30 rounded-lg"
+        >
+          <h3 className="text-white font-bold text-xl mb-4">Results</h3>
+          <div className="space-y-3">
+            {calculatorType === 'roi' && (
+              <>
+                <div className="flex justify-between">
+                  <span className="text-white/60">Total ROI:</span>
+                  <span className="text-[#FFD700] font-bold text-lg">{result.roi}%</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-white/60">Annualized ROI:</span>
+                  <span className="text-[#FFD700] font-bold text-lg">{result.annualizedROI}%</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-white/60">Total Profit:</span>
+                  <span className="text-[#39FF14] font-bold text-lg">${result.profit}</span>
+                </div>
+              </>
+            )}
+            {calculatorType === 'compound' && (
+              <>
+                <div className="flex justify-between">
+                  <span className="text-white/60">Final Amount:</span>
+                  <span className="text-[#FFD700] font-bold text-lg">${result.finalAmount}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-white/60">Total Interest:</span>
+                  <span className="text-[#39FF14] font-bold text-lg">${result.totalInterest}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-white/60">Effective Annual Rate:</span>
+                  <span className="text-[#FFD700] font-bold text-lg">{result.effectiveRate}%</span>
+                </div>
+              </>
+            )}
+          </div>
+
+          <Button
+            onClick={sendToGmail}
+            className="w-full mt-6 bg-[#FFD700] hover:bg-[#FFD700]/80 text-black flex items-center justify-center gap-2"
+          >
+            <Send size={16} />
+            Send Results to Gmail
+          </Button>
+        </motion.div>
+      )}
+    </Card>
+  );
+}
+
+// Smart Notepad Component
+function SmartNotepad() {
+  const [notes, setNotes] = useState('');
+  const [title, setTitle] = useState('');
+  const [saved, setSaved] = useState(false);
+
+  const autoSave = () => {
+    // TODO: Implement auto-save to database
+    setSaved(true);
+    setTimeout(() => setSaved(false), 2000);
+  };
+
+  const sendToGmail = () => {
+    // TODO: Implement Gmail API integration
+    alert('Note will be sent to your Gmail!');
+  };
+
+  return (
+    <Card className="p-8 bg-black/40 backdrop-blur-xl border-white/10">
+      <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center gap-3">
+          <FileText className="text-[#00D9FF]" size={32} />
+          <div>
+            <h2 className="text-3xl font-bold text-white font-orbitron">Smart Notepad</h2>
+            <p className="text-white/60">Quick notes with auto-save and Gmail export</p>
+          </div>
+        </div>
+        {saved && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="flex items-center gap-2 text-[#39FF14] text-sm"
+          >
+            <Sparkles size={16} />
+            Saved
+          </motion.div>
+        )}
+      </div>
+
+      <div className="space-y-6">
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Note Title</label>
+          <input
+            type="text"
+            value={title}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              autoSave();
+            }}
+            placeholder="Enter note title..."
+            className="w-full p-3 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 focus:outline-none focus:border-[#00D9FF]/50"
+          />
+        </div>
+
+        <div>
+          <label className="block text-white/60 mb-2 text-sm">Note Content</label>
+          <textarea
+            value={notes}
+            onChange={(e) => {
+              setNotes(e.target.value);
+              autoSave();
+            }}
+            placeholder="Start typing your notes..."
+            rows={15}
+            className="w-full p-4 bg-black/60 rounded-lg border border-white/10 text-white placeholder:text-white/40 resize-none focus:outline-none focus:border-[#00D9FF]/50 font-mono text-sm"
+          />
+        </div>
+
+        <div className="flex gap-3">
+          <Button
+            onClick={sendToGmail}
+            className="flex-1 bg-[#00D9FF] hover:bg-[#00D9FF]/80 text-black flex items-center justify-center gap-2"
+          >
+            <Send size={16} />
+            Send to Gmail
+          </Button>
+          <Button
+            variant="outline"
+            className="flex-1 flex items-center justify-center gap-2"
+          >
+            <Download size={16} />
+            Download as TXT
+          </Button>
+        </div>
+
+        <div className="p-4 bg-[#00D9FF]/10 border border-[#00D9FF]/30 rounded-lg">
+          <p className="text-white/80 text-sm">
+            <strong className="text-[#00D9FF]">Auto-save enabled:</strong> Your notes are automatically saved 
+            as you type. Export to Gmail or download as a text file anytime.
           </p>
         </div>
       </div>

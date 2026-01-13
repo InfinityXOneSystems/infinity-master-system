@@ -6,6 +6,7 @@ import { z } from "zod";
 import * as db from "./db";
 import * as VisionCortex from "./services/VisionCortexService";
 import * as LeadSniper from "./services/LeadSniperService";
+import { crmRouter, calendarRouter, keepRouter, workflowRouter } from "./routers/workflow";
 import { PRICING_TIERS, getTierById, formatPrice } from "./stripe/products";
 import { stripe } from "./stripe/client";
 
@@ -503,8 +504,13 @@ export const appRouter = router({
           createdBy: ctx.user.id,
           expiresAt: input.expiresAt ? new Date(input.expiresAt) : undefined,
         });
-      }),
+       }),
   }),
-});
 
+  // Workflow routers (CRM, Calendar, Google Keep, Echo Orchestration)
+  crm: crmRouter,
+  calendar: calendarRouter,
+  keep: keepRouter,
+  workflow: workflowRouter,
+});
 export type AppRouter = typeof appRouter;

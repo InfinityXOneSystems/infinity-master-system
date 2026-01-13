@@ -312,3 +312,118 @@ export const paymentHistory = mysqlTable("paymentHistory", {
 
 export type PaymentHistory = typeof paymentHistory.$inferSelect;
 export type InsertPaymentHistory = typeof paymentHistory.$inferInsert;
+
+// ============================================================================
+// LEAD WORKFLOW TABLES (CRM, Calendar, Google Keep Integration)
+// ============================================================================
+
+// Leads table for CRM
+export const leads = mysqlTable("leads", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(), // owner of the lead
+  name: varchar("name", { length: 256 }).notNull(),
+  company: varchar("company", { length: 256 }),
+  title: varchar("title", { length: 256 }),
+  email: varchar("email", { length: 320 }),
+  phone: varchar("phone", { length: 32 }),
+  source: varchar("source", { length: 128 }), // LinkedIn, Facebook, Government Data, etc.
+  status: mysqlEnum("status", ["new", "contacted", "qualified", "proposal", "negotiation", "closed_won", "closed_lost"]).default("new").notNull(),
+  industry: varchar("industry", { length: 128 }),
+  location: varchar("location", { length: 256 }),
+  notes: text("notes"),
+  score: int("score").default(0), // 0-100 lead score from AI
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Lead = typeof leads.$inferSelect;
+export type InsertLead = typeof leads.$inferInsert;
+
+// Calendar events linked to leads
+export const calendarEvents = mysqlTable("calendarEvents", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  leadId: int("leadId"), // optional link to lead
+  title: varchar("title", { length: 256 }).notNull(),
+  description: text("description"),
+  startTime: timestamp("startTime").notNull(),
+  endTime: timestamp("endTime").notNull(),
+  location: varchar("location", { length: 512 }),
+  googleEventId: varchar("googleEventId", { length: 256 }), // synced with Google Calendar
+  reminderMinutes: int("reminderMinutes").default(15),
+  status: mysqlEnum("status", ["scheduled", "completed", "cancelled"]).default("scheduled").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CalendarEvent = typeof calendarEvents.$inferSelect;
+export type InsertCalendarEvent = typeof calendarEvents.$inferInsert;
+
+// Google Keep notes linked to leads
+export const keepNotes = mysqlTable("keepNotes", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  leadId: int("leadId"), // optional link to lead
+  title: varchar("title", { length: 256 }).notNull(),
+  content: text("content").notNull(),
+  googleNoteId: varchar("googleNoteId", { length: 256 }), // synced with Google Keep
+  color: varchar("color", { length: 32 }).default("default"),
+  pinned: int("pinned").default(0).notNull(), // 0 = not pinned, 1 = pinned
+  archived: int("archived").default(0).notNull(), // 0 = active, 1 = archived
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type KeepNote = typeof keepNotes.$inferSelect;
+export type InsertKeepNote = typeof keepNotes.$inferInsert;
+
+// Workflow execution logs (Echo orchestration)
+export const workflowLogs = mysqlTable("workflowLogs", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  leadId: int("leadId"),
+  action: varchar("action", { length: 128 }).notNull(), // scrape_lead, import_crm, schedule_event, create_note, etc.
+  status: mysqlEnum("status", ["pending", "running", "completed", "failed"]).default("pending").notNull(),
+  mode: mysqlEnum("mode", ["auto", "hybrid", "manual"]).notNull(), // workflow mode
+  input: text("input"), // JSON input data
+  output: text("output"), // JSON output data
+  errorMessage: text("errorMessage"),
+  duration: int("duration"), // milliseconds
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  completedAt: timestamp("completedAt"),
+});
+
+export type WorkflowLog = typeof workflowLogs.$inferSelect;
+export type InsertWorkflowLog = typeof workflowLogs.$inferInsert;
+
+// User workflow settings
+export const workflowSettings = mysqlTable("workflowSettings", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  mode: mysqlEnum("mode", ["auto", "hybrid", "manual"]).default("hybrid").notNull(),
+  autoScheduleFollowups: int("autoScheduleFollowups").default(1).notNull(), // 0 = off, 1 = on
+  autoCreateNotes: int("autoCreateNotes").default(1).notNull(),
+  syncGoogleCalendar: int("syncGoogleCalendar").default(0).notNull(),
+  syncGoogleKeep: int("syncGoogleKeep").default(0).notNull(),
+  defaultFollowupDays: int("defaultFollowupDays").default(3).notNull(), // days after lead creation
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type WorkflowSettings = typeof workflowSettings.$inferSelect;
+export type InsertWorkflowSettings = typeof workflowSettings.$inferInsert;
+
+// User vault for secure credentials (Google OAuth tokens, API keys, etc.)
+export const userVault = mysqlTable("userVault", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  service: varchar("service", { length: 128 }).notNull(), // google_workspace, twilio, stripe, etc.
+  credentialType: varchar("credentialType", { length: 64 }).notNull(), // oauth_token, api_key, etc.
+  encryptedData: text("encryptedData").notNull(), // encrypted JSON with credentials
+  expiresAt: timestamp("expiresAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type UserVault = typeof userVault.$inferSelect;
+export type InsertUserVault = typeof userVault.$inferInsert;
