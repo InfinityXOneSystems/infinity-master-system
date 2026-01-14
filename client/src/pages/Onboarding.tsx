@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
-import { Loader2, Sparkles, ArrowRight, Check } from "lucide-react";
+import { Loader2, Sparkles, ArrowRight, Check, Shield, Zap, Brain } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
@@ -14,28 +14,67 @@ const QUESTIONS = [
     id: 1,
     question: "What's your biggest challenge or goal right now?",
     placeholder: "Tell me about what you're trying to achieve or overcome...",
+    icon: Brain,
+    color: "#3B82F6"
   },
   {
     id: 2,
     question: "What industry or field are you in?",
     placeholder: "E.g., technology, finance, healthcare, education...",
+    icon: Zap,
+    color: "#8B5CF6"
   },
   {
     id: 3,
     question: "What's your role or what do you do?",
     placeholder: "E.g., entrepreneur, executive, developer, investor...",
+    icon: Shield,
+    color: "#EC4899"
   },
   {
     id: 4,
     question: "What kind of help would be most valuable to you?",
     placeholder: "E.g., strategy, execution, technical guidance, growth...",
+    icon: Sparkles,
+    color: "#10B981"
   },
   {
     id: 5,
     question: "If you could have a conversation with any expert, who would it be and why?",
     placeholder: "Think about the type of guidance you're seeking...",
+    icon: Brain,
+    color: "#F59E0B"
   },
 ];
+
+// Floating particles component
+const FloatingParticles = ({ color }: { color: string }) => {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {[...Array(20)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute w-1 h-1 rounded-full"
+          style={{
+            background: color,
+            left: `${Math.random() * 100}%`,
+            top: `${Math.random() * 100}%`,
+            boxShadow: `0 0 10px ${color}`,
+          }}
+          animate={{
+            y: [0, -30, 0],
+            opacity: [0.2, 0.8, 0.2],
+          }}
+          transition={{
+            duration: 3 + Math.random() * 2,
+            repeat: Infinity,
+            delay: Math.random() * 2,
+          }}
+        />
+      ))}
+    </div>
+  );
+};
 
 export default function Onboarding() {
   const { user, isAuthenticated } = useAuth();
@@ -51,16 +90,13 @@ export default function Onboarding() {
   const handleNext = async () => {
     if (!currentAnswer.trim()) return;
 
-    // Save current answer
     const newAnswers = [...answers];
     newAnswers[currentQuestion] = currentAnswer;
     setAnswers(newAnswers);
 
-    // Simulate AI thinking
     setIsThinking(true);
     await new Promise(resolve => setTimeout(resolve, 1500));
     
-    // Generate AI response based on question
     const responses = [
       "I hear you. That's a significant challenge, and it's great that you're being proactive about it. Let's find the right expertise to help you break through.",
       "Interesting! That industry has unique dynamics. I'm thinking about which expert would understand those nuances best.",
@@ -72,7 +108,6 @@ export default function Onboarding() {
     setAiResponse(responses[currentQuestion]);
     setIsThinking(false);
 
-    // Move to next question or finish
     if (currentQuestion < QUESTIONS.length - 1) {
       setTimeout(() => {
         setCurrentQuestion(currentQuestion + 1);
@@ -80,7 +115,6 @@ export default function Onboarding() {
         setAiResponse("");
       }, 2000);
     } else {
-      // Save to database and redirect to agent builder
       if (isAuthenticated && user) {
         await saveResponse.mutateAsync({
           question1: newAnswers[0],
@@ -98,99 +132,153 @@ export default function Onboarding() {
   };
 
   const progress = ((currentQuestion + 1) / QUESTIONS.length) * 100;
+  const currentQ = QUESTIONS[currentQuestion];
+  const Icon = currentQ.icon;
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-[#001a33] via-[#002b4d] to-[#003d1a] text-white relative overflow-hidden flex items-center justify-center">
-        {/* Background Glows */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-br from-blue-500/20 to-transparent blur-3xl" />
-          <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-green-500/20 to-transparent blur-3xl" />
-        </div>
+      <div className="min-h-screen w-full bg-black relative overflow-hidden flex items-center justify-center">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(59,130,246,0.1)_0%,_transparent_70%)]" />
+        <FloatingParticles color="#3B82F6" />
         
-        <Card className="bg-white/5 border-white/10 max-w-md w-full mx-4 relative z-10">
-          <CardHeader className="text-center">
-            <Sparkles className="w-12 h-12 mx-auto mb-4 text-green-400" />
-            <CardTitle className="text-2xl text-white">Welcome to InfinityXAI</CardTitle>
-            <CardDescription className="text-gray-300">
-              Please log in to start your personalized onboarding experience
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild className="w-full bg-green-500 hover:bg-green-600 text-black">
-              <a href={getLoginUrl()}>Login to Continue</a>
-            </Button>
-          </CardContent>
-        </Card>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="relative z-10 w-full max-w-md mx-4 p-8 rounded-2xl"
+          style={{
+            background: 'rgba(0, 0, 0, 0.4)',
+            backdropFilter: 'blur(20px)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+          }}
+        >
+          <div className="text-center mb-8">
+            <div className="w-16 h-16 mx-auto mb-4 rounded-xl bg-blue-500/20 flex items-center justify-center border border-blue-500/50">
+              <Shield className="w-8 h-8 text-blue-400" />
+            </div>
+            <h1 className="text-2xl font-bold text-white mb-2">Welcome to Infinity X</h1>
+            <p className="text-white/60 text-sm">Please log in to begin your journey</p>
+          </div>
+
+          <Button 
+            asChild 
+            className="w-full bg-blue-500 hover:bg-blue-600 text-white"
+          >
+            <a href={getLoginUrl()}>Login to Continue</a>
+          </Button>
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#001a33] via-[#002b4d] to-[#003d1a] text-white relative overflow-hidden">
-      {/* Background Glows */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-br from-blue-500/20 to-transparent blur-3xl" />
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-bl from-green-500/20 to-transparent blur-3xl" />
-      </div>
+    <div className="min-h-screen w-full bg-black relative overflow-hidden">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(59,130,246,0.1)_0%,_transparent_70%)]" />
+      
+      {/* Floating particles */}
+      <FloatingParticles color={currentQ.color} />
 
       <div className="relative z-10 container mx-auto px-4 py-12">
         <div className="max-w-3xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-4">
+          <motion.div 
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-8"
+          >
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
               Let's Get to Know You
             </h1>
-            <p className="text-gray-300">
+            <p className="text-white/60 text-lg">
               Answer a few questions so we can match you with the perfect AI agent
             </p>
-          </div>
+          </motion.div>
 
           {/* Progress */}
-          <div className="mb-8">
-            <div className="flex justify-between text-sm text-gray-400 mb-2">
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="mb-8"
+          >
+            <div className="flex justify-between text-sm text-white/60 mb-2">
               <span>Question {currentQuestion + 1} of {QUESTIONS.length}</span>
               <span>{Math.round(progress)}% Complete</span>
             </div>
-            <Progress value={progress} className="h-2" />
-          </div>
+            <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full rounded-full"
+                style={{ background: `linear-gradient(90deg, ${currentQ.color}, ${currentQ.color}dd)` }}
+                initial={{ width: 0 }}
+                animate={{ width: `${progress}%` }}
+                transition={{ duration: 0.5 }}
+              />
+            </div>
+          </motion.div>
 
           {/* Question Card */}
-          <Card className="bg-white/5 border-white/10 mb-6">
-            <CardHeader>
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-full bg-green-500/20 border border-green-500 flex items-center justify-center flex-shrink-0">
-                  <Sparkles className="w-5 h-5 text-green-400" />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentQuestion}
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -50 }}
+              className="p-8 rounded-2xl mb-6"
+              style={{
+                background: 'rgba(0, 0, 0, 0.4)',
+                backdropFilter: 'blur(20px)',
+                border: `1px solid ${currentQ.color}33`,
+                boxShadow: `0 0 30px ${currentQ.color}22`,
+              }}
+            >
+              <div className="flex items-start gap-4 mb-6">
+                <div 
+                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                  style={{
+                    background: `${currentQ.color}22`,
+                    border: `1px solid ${currentQ.color}66`,
+                  }}
+                >
+                  <Icon className="w-6 h-6" style={{ color: currentQ.color }} />
                 </div>
                 <div className="flex-1">
-                  <CardTitle className="text-xl text-white mb-2">
-                    {QUESTIONS[currentQuestion].question}
-                  </CardTitle>
-                  <CardDescription className="text-gray-400">
+                  <h2 className="text-2xl font-bold text-white mb-2">
+                    {currentQ.question}
+                  </h2>
+                  <p className="text-white/60">
                     Take your time and be as specific as you'd like
-                  </CardDescription>
+                  </p>
                 </div>
               </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
+
               <Textarea
                 value={currentAnswer}
                 onChange={(e) => setCurrentAnswer(e.target.value)}
-                placeholder={QUESTIONS[currentQuestion].placeholder}
-                className="min-h-[120px] bg-white/5 border-white/10 text-white placeholder:text-gray-500"
+                placeholder={currentQ.placeholder}
+                className="min-h-[150px] bg-black/40 border-white/10 text-white placeholder:text-white/40 focus:border-white/30 transition-colors mb-4"
                 disabled={isThinking}
               />
 
               {/* AI Response */}
-              {aiResponse && (
-                <div className="flex items-start gap-3 p-4 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-                  <Check className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
-                  <p className="text-sm text-gray-300">{aiResponse}</p>
-                </div>
-              )}
+              <AnimatePresence>
+                {aiResponse && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    className="flex items-start gap-3 p-4 rounded-xl mb-4"
+                    style={{
+                      background: `${currentQ.color}11`,
+                      border: `1px solid ${currentQ.color}33`,
+                    }}
+                  >
+                    <Check className="w-5 h-5 flex-shrink-0 mt-0.5" style={{ color: currentQ.color }} />
+                    <p className="text-sm text-white/80">{aiResponse}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <div className="flex justify-between items-center pt-4">
-                <div className="text-sm text-gray-400">
+                <div className="text-sm text-white/40">
                   {currentQuestion > 0 && (
                     <span>{currentQuestion} question{currentQuestion > 1 ? 's' : ''} answered</span>
                   )}
@@ -198,56 +286,48 @@ export default function Onboarding() {
                 <Button
                   onClick={handleNext}
                   disabled={!currentAnswer.trim() || isThinking}
-                  className="bg-green-500 hover:bg-green-600 text-black"
+                  className="text-white font-medium"
+                  style={{
+                    background: currentAnswer.trim() && !isThinking ? currentQ.color : 'rgba(255,255,255,0.1)',
+                    opacity: currentAnswer.trim() && !isThinking ? 1 : 0.5,
+                  }}
                 >
                   {isThinking ? (
                     <>
                       <Loader2 className="w-4 h-4 mr-2 animate-spin" />
                       Thinking...
                     </>
-                  ) : currentQuestion < QUESTIONS.length - 1 ? (
+                  ) : currentQuestion === QUESTIONS.length - 1 ? (
                     <>
-                      Next Question
+                      Complete
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </>
                   ) : (
                     <>
-                      Find My Agent
-                      <Sparkles className="w-4 h-4 ml-2" />
+                      Next
+                      <ArrowRight className="w-4 h-4 ml-2" />
                     </>
                   )}
                 </Button>
               </div>
-            </CardContent>
-          </Card>
+            </motion.div>
+          </AnimatePresence>
 
-          {/* Completed Questions */}
-          {currentQuestion > 0 && (
-            <div className="space-y-3">
-              <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider">
-                Your Answers
-              </h3>
-              {answers.slice(0, currentQuestion).map((answer, index) => (
-                answer && (
-                  <Card key={index} className="bg-white/5 border-white/10">
-                    <CardContent className="p-4">
-                      <div className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-full bg-green-500/20 border border-green-500 flex items-center justify-center flex-shrink-0">
-                          <Check className="w-3 h-3 text-green-400" />
-                        </div>
-                        <div className="flex-1">
-                          <p className="text-xs text-gray-400 mb-1">
-                            {QUESTIONS[index].question}
-                          </p>
-                          <p className="text-sm text-white">{answer}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                )
-              ))}
-            </div>
-          )}
+          {/* Question indicators */}
+          <div className="flex justify-center gap-2">
+            {QUESTIONS.map((q, i) => (
+              <motion.div
+                key={q.id}
+                className="w-2 h-2 rounded-full"
+                style={{
+                  background: i <= currentQuestion ? q.color : 'rgba(255,255,255,0.2)',
+                }}
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: i * 0.1 }}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </div>
