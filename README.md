@@ -1,4 +1,4 @@
-# Lead Sniper 🎯
+
 
 ## Autonomous AI-Powered Lead Generation Pipeline
 
